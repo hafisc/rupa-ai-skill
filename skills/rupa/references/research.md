@@ -20,3 +20,14 @@ Use a short working record for each relevant source:
 - Any uncertainty. A search title proves only that a result exists. A screenshot demonstrates composition. A tested flow supports interaction claims.
 
 Extract a new solution. Do not reproduce a whole design, copy a brand, use watermarked previews or treat browsing as redistribution permission. Never include account screenshots or customer identifiers in public queries. If search is unavailable or declined, use supplied evidence and local studies. Do not stall the task or invent citations.
+
+## Search by unresolved question
+
+For a new product, choose a live example with the same task and a contrasting example with a similar constraint. Add a third medium where it informs the brand. Use a specific decision as the stopping condition. Stop when further sources repeat the same observation. Respect user limits, paywalls and permissions.
+
+- For narrative pacing, look at [Awwwards](https://www.awwwards.com/), [Godly](https://godly.website/) or [SiteInspire](https://www.siteinspire.com/). Compare the original site's first usable state against the promotional reel.
+- For page order, compare [Land-book](https://land-book.com/) and [Lapa Ninja](https://www.lapa.ninja/) with a live competitor. Check which sections the business can actually support.
+- For product flows, explore [Mobbin](https://mobbin.com/) or [Refero](https://refero.design/) alongside platform guidance. Follow an error path if permitted. Separate native features from web approximations.
+- For visual language, use [Behance](https://www.behance.net/) or [Pinterest](https://www.pinterest.com/) to discover the creator. Verify the original work before citing or licensing.
+
+Example synthesis record: a library catalog needs fast scanning, a conservation archive needs close inspection. Borrow aligned metadata from the first, synchronized zoom from the second. Leave their visual branding behind. Test switching records without losing the selected scale. Treat this as a hypothetical until actually observed.

@@ -1,12 +1,12 @@
 ![RUPA](docs/rupa.png)
 
-# RUPA · v0.2.0
+# RUPA · v0.3.0
 
 **Design with intent. Build with precision.**
 
 A portable design and engineering skill for websites, web apps and mobile interfaces. RUPA starts with the task someone needs to finish. It helps an assistant research real products, choose an original composition, source assets and verify the result.
 
-[Bahasa Indonesia](README.id.md) · [Download the skill](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.2.0.zip) · [Read the instructions](skills/rupa/SKILL.md) · [12 design studies](skills/rupa/references/studies.md)
+[Bahasa Indonesia](README.id.md) · [Download the skill](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.3.0.zip) · [Read the instructions](skills/rupa/SKILL.md) · [12 design studies](skills/rupa/references/studies.md)
 
 ## How RUPA chooses a design
 
@@ -18,9 +18,15 @@ RUPA has no preset visual theme. The user's goal, brand, actual content and devi
 - [Interaction](skills/rupa/references/interaction.md) covers input, feedback, recovery and reduced motion.
 - [Visual review](skills/rupa/references/review.md) combines manual inspection with an optional local browser check.
 
+## What changed in 0.3
+
+RUPA now separates visual review from engineering checks. It can maintain a project's [design system](skills/rupa/references/system.md), document [decisions](skills/rupa/references/memory.md) and choose [motion](skills/rupa/references/motion.md) with a reduced-motion alternative.
+
+[Stack guidance](skills/rupa/references/stacks.md) · [Optional checks](skills/rupa/references/automation.md) · [Compatibility](docs/compatibility.md) · [Checksum](packages/rupa-0.3.0.zip.sha256)
+
 ## Install
 
-Review [the skill folder](skills/rupa) before installing. No runtime dependencies. The package contains instructions, reference notes, an optional browser helper, metadata and the license. Browsing, asset generation and testing require tools supplied by the host.
+Review [the skill folder](skills/rupa) before installing. No runtime dependencies. The package contains instructions, reference notes, optional local helpers, metadata and the license. Browsing, asset generation and testing require tools supplied by the host.
 
 - **Codex** — enter the following request in Codex.
 
@@ -48,7 +54,7 @@ The assistant reads what applies to the brief. It should report skipped checks. 
 
 ## Development
 
-Run `python3 tests/package.py` with Python 3.10+ to rebuild and check the ZIP. For UI tests install Playwright in a virtual environment, run `python -m playwright install chromium`, then `python tests/browser.py` and `python tests/layout.py`. Set CHROMIUM_PATH for an existing browser.
+Run `python3 tests/package.py` with Python 3.10+ to rebuild and check the ZIP. For UI tests install Playwright in a virtual environment, run `python -m playwright install chromium`, then run the [local checks](CONTRIBUTING.md). Set CHROMIUM_PATH for an existing browser.
 
 [Evaluation plan](docs/evaluation.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
 

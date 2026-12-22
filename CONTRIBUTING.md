@@ -1,5 +1,20 @@
 # Contributing
 
-Bring a short brief and a reproducible failure. Explain who benefits, include a counterexample and cite primary sources for new studies. Link protected work instead of bundling it. Use synthetic data, remove secrets and preserve existing host compatibility.
+Describe a reproducible user task, the failure and the smallest useful correction. Include a counterexample where a visual preference should be relaxed. Keep examples independent from the skill's design direction. Link external studies, preserve license records and remove private data.
 
-Keep changes scoped. Rebuild the package with python3 tests/package.py and run python3 tests/browser.py and python3 tests/layout.py for UI changes. Include actual results and limitations. Use conventional commit messages.
+## Local verification
+
+Use Python 3.10+, Git and a virtual environment. Install Playwright and Chromium for browser tests.
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python tests/package.py
+python tests/layout.py
+python tests/automation.py
+python tests/browser.py
+```
+
+Use CHROMIUM_PATH for an existing executable. Review generated archives and checksums. Keep published historical downloads immutable. Run python tests/benchmark.py with a new integer to prepare a study. This step does not run a model.
+
+Use scoped conventional commits. Include observed results and remaining limitations. Do not post security-sensitive evidence or customer data in issues.

@@ -6,7 +6,8 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-with ZipFile(root / "packages/rupa-0.2.0.zip") as archive:
+version = (root / "VERSION").read_text().strip()
+with ZipFile(root / f"packages/rupa-{version}.zip") as archive:
     inspect = archive.read("rupa/scripts/inspect-layout.js").decode()
 
 with sync_playwright() as driver:

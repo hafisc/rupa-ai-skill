@@ -1,0 +1,25 @@
+name: Verify RUPA
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate distribution
+        run: |
+          python3 tests/package.py
+          test -z "$(git status --porcelain -- packages)"
+          python3 tests/benchmark.py 1
+      - name: Run offline fixtures
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.62.0
+          .venv/bin/python -m playwright install --with-deps chromium
+          .venv/bin/python tests/layout.py
+          .venv/bin/python tests/automation.py
+          .venv/bin/python tests/browser.py

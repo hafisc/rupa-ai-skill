@@ -1,43 +1,50 @@
-"""Check local links and build a deterministic skill archive."""
+"""Build and verify the reproducible distribution. Run with Python 3.10+."""
+from hashlib import sha256
 from pathlib import Path
 import re
 from zipfile import ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[1]
 skill = root / "skills/rupa"
+version = (root / "VERSION").read_text().strip()
+assert re.fullmatch(r"(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}", version)
+archive = root / f"packages/rupa-{version}.zip"
 instructions = (skill / "SKILL.md").read_text(encoding="utf8")
 assert instructions.startswith("---\nname: rupa\ndescription: ")
 assert len(instructions.split("---\n", 2)) == 3
-refs = list((skill / "references").glob("*.md"))
-assert len(refs) == 15
+assert len(instructions.splitlines()) < 100
+refs = sorted((skill / "references").glob("*.md"))
 for ref in refs:
-    assert f"(references/{ref.name})" in instructions
-for doc in root.rglob("*.md"):
-    for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf8")):
-        if not link.startswith(("https://", "#")):
-            assert (doc.parent / link).exists(), (doc, link)
-helper = skill / "scripts/inspect-layout.js"
-assert "(scripts/inspect-layout.js)" in instructions
+    assert f"(references/{ref.name})" in instructions, ref
 for filename in ("README.md", "README.id.md"):
     guide = (root / filename).read_text(encoding="utf8")
-    assert "rupa-0.2.0.zip" in guide
+    assert archive.name in guide
     assert not any(key in guide.lower() for key in ("docs/rsvp", "docs/program", "examples/", "laras & bima"))
-files = [helper, skill / "SKILL.md", skill / "agents/openai.yaml", skill / "LICENSE", *refs]
+    assert set(re.findall(r"!\[.*?\]\((.*?)\)", guide)) <= {"docs/rupa.png"}
+scripts = [skill / "scripts" / name for name in
+           ("inspect-layout.js", "inspect-page.js", "responsive.py", "check_project.py")]
+files = [*scripts, skill/"SKILL.md", skill/"agents/openai.yaml", skill/"LICENSE", *refs]
 assert (skill / "LICENSE").read_bytes() == (root / "LICENSE").read_bytes()
-archive = root / "packages/rupa-0.2.0.zip"
+assert all(p.is_file() and not p.is_symlink() and p.stat().st_size
+           and p.resolve().is_relative_to(skill.resolve()) for p in files)
 archive.parent.mkdir(exist_ok=True)
 with ZipFile(archive, "w") as output:
     for path in sorted(files):
-        assert path.is_file() and not path.is_symlink() and path.stat().st_size
-        assert path.resolve().is_relative_to(skill.resolve())
         info = ZipInfo(path.relative_to(skill.parent).as_posix())
         info.create_system = 3
         info.external_attr = 0o100644 << 16
         output.writestr(info, path.read_bytes())
 with ZipFile(archive) as result:
     assert result.testzip() is None
-    assert result.read("rupa/SKILL.md") == instructions.encode()
+    assert len(files) == len(result.namelist())
     assert {p.relative_to(skill.parent).as_posix() for p in files} == set(result.namelist())
     for path in files:
         assert result.read(path.relative_to(skill.parent).as_posix()) == path.read_bytes()
-    print(archive.name, len(result.namelist()), "files OK")
+archive.with_suffix(".zip.sha256").write_bytes(
+    (sha256(archive.read_bytes()).hexdigest() + "  " + archive.name + "\n").encode())
+print(archive.name, len(files), "files OK")
+
+for doc in [*root.glob("*.md"), *root.glob("docs/*.md"), *skill.rglob("*.md"), root/"examples/README.md"]:
+    for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf8")):
+        if not link.startswith(("https://", "#")):
+            assert (doc.parent / link.split("#")[0]).exists(), (doc, link)

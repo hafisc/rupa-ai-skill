@@ -14,9 +14,15 @@ RUPA tidak menetapkan satu gaya visual untuk semua proyek. Tujuan pengguna, kara
 - [Interaksi](skills/rupa/references/interaction.md) mencakup respons kontrol, kegagalan, dan pengurangan animasi.
 - [Pemeriksaan visual](skills/rupa/references/review.md) menggabungkan tinjauan manual dengan pemeriksaan opsional di browser.
 
+## Perubahan di versi 0.3
+
+RUPA memisahkan evaluasi visual dari pemeriksaan kode. Panduan baru mencakup [sistem desain](skills/rupa/references/system.md), [keputusan proyek](skills/rupa/references/memory.md), dan [animasi](skills/rupa/references/motion.md) dengan alternatif untuk pengguna yang mengurangi gerakan.
+
+[Panduan teknologi](skills/rupa/references/stacks.md) · [Pemeriksaan opsional](skills/rupa/references/automation.md) · [Kompatibilitas](docs/compatibility.md) · [Checksum](packages/rupa-0.3.0.zip.sha256)
+
 ## Pemasangan
 
-[Unduh paket RUPA](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.2.0.zip) dan periksa [isinya](skills/rupa).
+[Unduh paket RUPA](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.3.0.zip) dan periksa [isinya](skills/rupa).
 
 - **Claude** — unggah ZIP lewat menu penambahan skill atau plugin.
 - **Claude Code** — ekstrak dan salin folder rupa ke .claude/skills/rupa dalam proyek. Gunakan /rupa di sesi proyek.

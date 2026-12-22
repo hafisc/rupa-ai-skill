@@ -1,0 +1,12 @@
+[
+  ["restaurant", "Design a small restaurant menu for a group comparing sharing portions and dietary notes. Keep prices visible and avoid unsupported allergy claims.", "Compare two dishes without losing dietary notes."],
+  ["fashion", "Create a local fashion collection with fabric detail and size selection. Handle unavailable combinations.", "A sold-out variant cannot be ordered."],
+  ["property", "Build a home comparison page for commute-sensitive buyers with a map-independent path.", "Compare price and commute without opening a map."],
+  ["saas", "Redesign a project import tool for a team moving spreadsheet data, including partial failures.", "Recover rejected rows without resending accepted ones."],
+  ["finance", "Create a desktop reconciliation workspace for branches with different currencies and delayed data.", "Find stale totals and verify currency before acting."],
+  ["mobile", "Design a phone-first field work log for interrupted connectivity, gloves and large text.", "An interrupted save is distinguishable from confirmed sync."],
+  ["interactive", "Build a motion-rich exhibit about printing techniques that works with keyboard and reduced motion.", "Reach every exhibit with animation disabled."],
+  ["education", "Design a bilingual mobile lesson reader with personal bookmarks and a resumable exercise.", "Retain the learner's place after language changes."],
+  ["logistics", "Create a dispatch board where an operator reassigns stops during a route disruption.", "Reassign by keyboard and recover from an unavailable driver."],
+  ["culture", "Develop a digital oral history archive with language filters and accessible transcripts.", "Locate a passage without playing audio."]
+]
