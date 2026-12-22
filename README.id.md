@@ -2,25 +2,21 @@
 
 # RUPA · Bahasa Indonesia
 
-RUPA membantu asisten AI merancang dan menguji website, aplikasi web, serta antarmuka mobile. Setiap proyek dimulai dari kegiatan pengguna. Coba bandingkan [undangan](examples/rsvp.html) dengan [jadwal film](examples/program.html). Keduanya dapat dibuka secara lokal dan memakai data simulasi.
+RUPA membantu asisten AI merancang dan menguji website, aplikasi web, serta antarmuka mobile. Setiap proyek dimulai dari kegiatan pengguna.
 
-## Laras & Bima · Undangan pernikahan
+## Cara RUPA memilih desain
 
-![Undangan pernikahan dan pilihan jumlah tamu di desktop dan ponsel](docs/rsvp.jpg)
+RUPA tidak menetapkan satu gaya visual untuk semua proyek. Tujuan pengguna, karakter merek, isi produk, dan perangkat menentukan susunan halaman.
 
-Pilih hadir untuk mengatur jumlah tamu. Pilihan itu disembunyikan saat tamu berhalangan datang.
-
-## Sela · Pekan film pendek
-
-![Jadwal pemutaran film dan pilihan studio di desktop dan ponsel](docs/program.jpg)
-
-Baca sinopsis film pembuka, pilih studio, lalu tandai film yang ingin ditonton.
-
-[Unduh proyek lengkap](https://github.com/hafisc/rupa-ai-skill/archive/refs/heads/main.zip), ekstrak, lalu buka rsvp.html atau program.html di folder examples. Biarkan folder aset tetap di tempatnya. [Sumber aset](examples/README.md)
+- [Riset](skills/rupa/references/research.md) membedakan inspirasi visual, perilaku yang sudah diamati, dan aset yang boleh digunakan.
+- [Arah desain](skills/rupa/references/directions.md) membandingkan dua susunan berdasarkan tindakan pertama pengguna.
+- [Aset dan tipografi](skills/rupa/references/art.md) menyesuaikan potongan foto, bentuk huruf, dan urutan informasi.
+- [Interaksi](skills/rupa/references/interaction.md) mencakup respons kontrol, kegagalan, dan pengurangan animasi.
+- [Pemeriksaan visual](skills/rupa/references/review.md) menggabungkan tinjauan manual dengan pemeriksaan opsional di browser.
 
 ## Pemasangan
 
-[Unduh paket RUPA](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.1.0.zip) dan periksa [isinya](skills/rupa).
+[Unduh paket RUPA](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.2.0.zip) dan periksa [isinya](skills/rupa).
 
 - **Claude** — unggah ZIP lewat menu penambahan skill atau plugin.
 - **Claude Code** — ekstrak dan salin folder rupa ke .claude/skills/rupa dalam proyek. Gunakan /rupa di sesi proyek.

@@ -1,4 +1,4 @@
-"""Render both viewport sizes directly from the examples for the README."""
+"""Render both viewport sizes directly from the examples for offline fixture comparison."""
 from os import getenv
 from pathlib import Path
 from playwright.sync_api import sync_playwright

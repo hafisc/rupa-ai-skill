@@ -1,0 +1,31 @@
+# Review with evidence
+
+Run the relevant journey using synthetic data. Compare a small phone and a large screen, a width just across each breakpoint and an awkward width in between. Check the resting state, an interaction and a failure. Use the critique checklist in the skill index for editorial judgment.
+
+## Optional browser inspection
+
+Only use in an authorized test environment that supports script evaluation. Read scripts/inspect-layout.js at the skill root. Pass the entire source as a function expression to the existing Playwright page after the relevant state settles. Example for Python with a Path named skill_root and an open page:
+
+```python
+source = (skill_root / "scripts/inspect-layout.js").read_text(encoding="utf8")
+page.evaluate("document.fonts.ready")
+report = page.evaluate(source)
+```
+
+The helper is a read-only snapshot. It returns viewport width, horizontal overflow in CSS pixels and potential problems identified by tag and sibling position. It does not transmit data, read field values, save screenshots or modify the app. Rerun after relevant interactions. When scripts are unavailable perform visual and keyboard checks manually.
+
+- **broken-image** — check source and load state, especially intentionally deferred media.
+- **missing-alt** — supply a meaningful alternative, or an empty one for decorative media.
+- **name-review** — verify the computed accessible name in the accessibility tree. The helper looks for common naming cues only.
+- **small-target** — inspect touch spacing and associated label size. The 24px heuristic is a review trigger, not a compliance determination.
+- **clipped-control** — check whether truncation hides the action. Inspect longer labels and zoom.
+- **duplicate-id** — check label and control associations, including hidden duplicates.
+
+The helper covers the current document's light DOM. Inspect canvas content, CSS imagery, embedded frames, shadow roots, actual contrast and visual overlap separately. Zero findings do not establish accessibility or design quality.
+
+## Repair loop
+
+1. Identify concrete evidence. Example: at 360px, the search filters wrap and cover the selected date.
+2. Fix the relationship. Put the date on its own line and keep the selected filter visible. Avoid concealing overflow globally.
+3. Recheck the exact state, nearby widths and keyboard flow. Capture evidence when allowed.
+4. Report remaining blockers first. A broken core action, clipped critical information, lost input, or unapproved media blocks a ready-to-ship claim. State untested areas without inventing pass rates.

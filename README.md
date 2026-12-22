@@ -1,32 +1,26 @@
 ![RUPA](docs/rupa.png)
 
-# RUPA · v0.1.0
+# RUPA · v0.2.0
 
 **Design with intent. Build with precision.**
 
 A portable design and engineering skill for websites, web apps and mobile interfaces. RUPA starts with the task someone needs to finish. It helps an assistant research real products, choose an original composition, source assets and verify the result.
 
-[Bahasa Indonesia](README.id.md) · [Download the skill](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.1.0.zip) · [Read the instructions](skills/rupa/SKILL.md) · [12 design studies](skills/rupa/references/studies.md)
+[Bahasa Indonesia](README.id.md) · [Download the skill](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.2.0.zip) · [Read the instructions](skills/rupa/SKILL.md) · [12 design studies](skills/rupa/references/studies.md)
 
-## Two interfaces in use
+## How RUPA chooses a design
 
-### Laras & Bima · Wedding invitation
+RUPA has no preset visual theme. The user's goal, brand, actual content and device guide each decision.
 
-![An olive and ivory invitation with a wedding portrait beside the form on desktop and above it on mobile](docs/rsvp.jpg)
-
-[View the RSVP code](examples/rsvp.html) · Guests can adjust their party size when attending. Declining removes that step.
-
-### Sela · Short film festival
-
-![A still from a night bus scene above a filterable cinema schedule on desktop and mobile](docs/program.jpg)
-
-[View the schedule code](examples/program.html) · Read the opening film's synopsis, filter by studio and bookmark screenings for the session.
-
-[Download the repository](https://github.com/hafisc/rupa-ai-skill/archive/refs/heads/main.zip) and open either HTML file in the extracted examples folder. Both demos use fictional content and work offline. [Assets and credits](examples/README.md)
+- [Research](skills/rupa/references/research.md) separates visual inspiration from observed behavior and reusable assets.
+- [Direction](skills/rupa/references/directions.md) compares layouts that change what people see and do first.
+- [Art direction](skills/rupa/references/art.md) covers image crops, type and data hierarchy.
+- [Interaction](skills/rupa/references/interaction.md) covers input, feedback, recovery and reduced motion.
+- [Visual review](skills/rupa/references/review.md) combines manual inspection with an optional local browser check.
 
 ## Install
 
-Review [the skill folder](skills/rupa) before installing. No runtime dependencies. The package contains instructions, reference notes, metadata and the license. Browsing, asset generation and testing require tools supplied by the host.
+Review [the skill folder](skills/rupa) before installing. No runtime dependencies. The package contains instructions, reference notes, an optional browser helper, metadata and the license. Browsing, asset generation and testing require tools supplied by the host.
 
 - **Codex** — enter the following request in Codex.
 
@@ -54,7 +48,7 @@ The assistant reads what applies to the brief. It should report skipped checks. 
 
 ## Development
 
-Run `python3 tests/package.py` with Python 3.10+ to rebuild and check the ZIP. For UI tests install Playwright in a virtual environment, run `python -m playwright install chromium`, then `python tests/browser.py`. Set CHROMIUM_PATH for an existing browser.
+Run `python3 tests/package.py` with Python 3.10+ to rebuild and check the ZIP. For UI tests install Playwright in a virtual environment, run `python -m playwright install chromium`, then `python tests/browser.py` and `python tests/layout.py`. Set CHROMIUM_PATH for an existing browser.
 
 [Evaluation plan](docs/evaluation.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
 

@@ -2,7 +2,7 @@
 
 Start with the setting. A tablet in a kitchen, a phone on a moving train and a desk editor deserve different interaction budgets.
 
-- Web invitation: wide view may pair a portrait and schedule. On a phone show names, time and directions early. Offer an RSVP jump and preserve a draft through errors. Avoid a pinned bar over the last field.
+- Field service: a wide screen may pair the job queue with route details. On a phone show the next stop, contact and check-in first. Preserve unfinished notes through interruptions and keep the keyboard clear of the active field.
 - Admin workspace: keep comparable values aligned in desktop rows. On phones prioritize identity and status, then open a detail route that restores query and scroll on Back. Retain a scrollable table where cross-column comparison is essential.
 - Native editor: group controls by tool and keep the canvas stable while panels change. Respect platform navigation, system back, safe areas, text scaling, screen readers and gesture conflicts. Explain permissions at point of use and provide denial recovery.
 - Touch: target comfortable hit areas (aim around 44 CSS px or platform guidance). Pair drag, swipe and hover with labelled controls. Keep destructive actions separate. Confirm irreversible actions or offer undo.

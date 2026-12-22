@@ -1,6 +1,6 @@
 # Art direction from a brief
 
-Write a one-line working brief using a verb and an object. “A guest checks the address and confirms two seats from a chat link” sets priorities that “luxury wedding” leaves undecided.
+Write a working brief using a verb and an object. “A mechanic needs the correct spare part while standing by a machine” suggests a readable part number, clear compatibility and a fast way back to search.
 
 ## Research pass
 For each substantial new brief, search for one working product in the category, one adjacent interaction and one different visual medium. Choose sources afresh. Look beyond awards galleries to real tasks, native app screenshots, print archives and local visual culture. A gallery concept supplies visual ideas only. Verify behavior on a working product or label it inferred. Use public generic queries without private client details.
@@ -14,4 +14,4 @@ Example for the same coffee shop:
 - A commuter orders before a train. Start with pickup time and an editable repeat order. Use a compact receipt rhythm, short labels, tabular figures and clear unavailable states.
 - A buyer chooses a seasonal roast. Lead with a close crop of the beans or process, a tasting note and a roast comparison. Keep the selected weight and price together.
 
-Let one identifying detail recur at meaningful places. A cinema might use screening times as a navigation axis. Avoid turning every heading into a ticket stub. Keep the chosen typography, layout, color roles and motion behavior in existing project docs when useful across sessions.
+Let one identifying detail recur at meaningful places. A library might use shelf marks to connect the catalog to physical locations. Keep the chosen typography, layout, color roles and motion behavior in existing project docs when useful across sessions.
