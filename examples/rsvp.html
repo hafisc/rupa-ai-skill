@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laras &amp; Bima · Pratinjau undangan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f0e3;color:#482132;font:1rem/1.5 system-ui}
+main{display:grid;grid-template-columns:1.2fr 1fr;min-height:100svh}
+header,form{padding:clamp(24px,6vw,120px);display:flex;flex-direction:column;justify-content:center}
+header{background:#482132;color:#f6f0e3}
+h1,h2{font:normal clamp(4.5rem,10vw,12rem)/.91 Georgia,serif;letter-spacing:-.06em;margin:.28em 0}
+em{color:#f0b696}
+small{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(2.4rem,4vw,6rem);margin-bottom:.6em}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:1rem}
+label{display:block;border-top:1px solid #a98d84;padding:16px 0;cursor:pointer}
+input{accent-color:#482132;margin-right:.7rem}
+select,button{font:inherit;padding:12px;background:transparent;color:inherit;border:1px solid}
+button{background:#482132;color:white;cursor:pointer;margin-top:1rem}
+:focus-visible{outline:3px solid #147368;outline-offset:3px}
+output{display:block;min-height:3.5em;margin-top:1em}
+[hidden]{display:none}
+@media(max-width:760px){main{display:block}h1{font-size:clamp(3rem,13vw,6rem)}h1 br{display:none}header,form{padding:8vw}}
+</style>
+<main>
+<header>
+<small>Bandung · 12 Juni 2027</small>
+<h1>Laras<br> <em>&amp;</em> Bima</h1>
+<p>Sabtu, pukul 11.00 WIB<br>Kebun belakang rumah keluarga</p>
+</header>
+<form>
+<small>Simulasi undangan</small>
+<h2>Kabar darimu</h2>
+<fieldset>
+<legend>Bisa hadir di hari pernikahan kami?</legend>
+<label><input type="radio" name="reply" value="yes" required>Ya, aku hadir</label>
+<label><input type="radio" name="reply" value="no">Maaf, belum bisa hadir</label>
+<label hidden id="party">Jumlah tamu
+<select name="guests" disabled><option>1</option><option>2</option></select>
+</label>
+</fieldset>
+<button>Pratinjau jawaban</button>
+<output aria-live="polite">Demo lokal. Jawaban tidak dikirim.</output>
+</form>
+</main>
+<script>
+const form = document.querySelector('form')
+const party = document.querySelector('#party')
+const output = form.querySelector('output')
+const {guests,reply} = form.elements
+function update(){
+  party.hidden = guests.disabled = reply.value !== 'yes'
+  if (guests.disabled) guests.selectedIndex = 0
+  output.textContent = 'Demo lokal. Jawaban tidak dikirim.'
+}
+form.onchange = update
+window.onpageshow = update
+form.onsubmit = event => {
+  event.preventDefault()
+  output.textContent = (guests.disabled ? 'Belum bisa hadir.' : 'Hadir, '+guests.value+' orang.')+' Pratinjau saja.'
+}
+</script>
+</html>

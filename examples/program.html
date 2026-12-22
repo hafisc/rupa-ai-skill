@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sela — Program film pendek</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151820;color:#f5f6f7;font:1rem/1.4 system-ui}
+main{max-width:1100px;margin:auto;padding:5vw}
+header,nav,article{display:flex;align-items:center;gap:1rem}
+header{justify-content:space-between;border-bottom:2px solid}
+h1{font:bold clamp(4rem,14vw,11rem)/1 Arial;letter-spacing:-.08em;margin:0;color:#dbf476}
+header p{text-align:right}
+nav{padding:2rem 0;flex-wrap:wrap}
+button{background:transparent;color:inherit;border:1px solid #8f939c;min-height:46px;font:inherit;padding:.5rem 1rem;cursor:pointer}
+button[aria-pressed=true]{background:#dbf476;color:#151820}
+button:focus-visible{outline:3px solid #ff997a;outline-offset:3px}
+article{border-top:1px solid #656772;padding:1.5rem 0}
+time{font:clamp(1.25rem,4vw,3rem) monospace;color:#dbf476}
+h2{font-size:clamp(1.3rem,3vw,2.5rem);line-height:1.2;letter-spacing:-.035em;margin:0}
+article p{margin:.4rem 0 0;color:#c1c5d1}
+output{display:block;padding-bottom:1rem}
+[hidden]{display:none}
+@media(max-width:540px){nav{gap:.5rem}button{padding:.45rem .65rem}article{align-items:baseline}header p{font-size:.85rem}}
+</style>
+<main>
+<header><h1>sela</h1><p>Pekan film pendek<br>Jadwal simulasi</p></header>
+<nav aria-label="Filter ruang">
+<button aria-pressed="true">Semua</button>
+<button aria-pressed="false">Studio A</button>
+<button aria-pressed="false">Studio B</button>
+</nav>
+<output>3 pemutaran</output>
+<article data-room="Studio A"><time>15:30</time><div><h2>Suara di Balik Pasar</h2><p>Studio A · Dokumenter · 26 menit</p></div></article>
+<article data-room="Studio B"><time>17:00</time><div><h2>Menunggu Lampu Hijau</h2><p>Studio B · Animasi · 12 menit</p></div></article>
+<article data-room="Studio A"><time>19:15</time><div><h2>Besok Kita Pulang</h2><p>Studio A · Drama · 34 menit</p></div></article>
+</main>
+<script>
+const rooms = document.querySelectorAll('button')
+const films = document.querySelectorAll('article')
+for (const room of rooms) {
+  room.onclick = () => {
+    for (const item of rooms) item.setAttribute('aria-pressed',item === room)
+    let count = 0
+    for (const film of films) {
+      film.hidden = room !== rooms[0] && room.textContent !== film.dataset.room
+      if (!film.hidden) count++
+    }
+    document.querySelector('output').textContent = count + ' pemutaran'
+  }
+}
+</script>
+</html>
