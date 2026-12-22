@@ -2,52 +2,72 @@
 <html lang="id">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sela — Program film pendek</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#151820;color:#f5f6f7;font:1rem/1.4 system-ui}
-main{max-width:1100px;margin:auto;padding:5vw}
-header,nav,article{display:flex;align-items:center;gap:1rem}
-header{justify-content:space-between;border-bottom:2px solid}
-h1{font:bold clamp(4rem,14vw,11rem)/1 Arial;letter-spacing:-.08em;margin:0;color:#dbf476}
-header p{text-align:right}
-nav{padding:2rem 0;flex-wrap:wrap}
-button{background:transparent;color:inherit;border:1px solid #8f939c;min-height:46px;font:inherit;padding:.5rem 1rem;cursor:pointer}
-button[aria-pressed=true]{background:#dbf476;color:#151820}
-button:focus-visible{outline:3px solid #ff997a;outline-offset:3px}
-article{border-top:1px solid #656772;padding:1.5rem 0}
-time{font:clamp(1.25rem,4vw,3rem) monospace;color:#dbf476}
-h2{font-size:clamp(1.3rem,3vw,2.5rem);line-height:1.2;letter-spacing:-.035em;margin:0}
-article p{margin:.4rem 0 0;color:#c1c5d1}
-output{display:block;padding-bottom:1rem}
-[hidden]{display:none}
-@media(max-width:540px){nav{gap:.5rem}button{padding:.45rem .65rem}article{align-items:baseline}header p{font-size:.85rem}}
-</style>
+<title>Sela — Pekan film pendek</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="program.css">
 <main>
-<header><h1>sela</h1><p>Pekan film pendek<br>Jadwal simulasi</p></header>
-<nav aria-label="Filter ruang">
-<button aria-pressed="true">Semua</button>
-<button aria-pressed="false">Studio A</button>
-<button aria-pressed="false">Studio B</button>
-</nav>
-<output>3 pemutaran</output>
-<article data-room="Studio A"><time>15:30</time><div><h2>Suara di Balik Pasar</h2><p>Studio A · Dokumenter · 26 menit</p></div></article>
-<article data-room="Studio B"><time>17:00</time><div><h2>Menunggu Lampu Hijau</h2><p>Studio B · Animasi · 12 menit</p></div></article>
-<article data-room="Studio A"><time>19:15</time><div><h2>Besok Kita Pulang</h2><p>Studio A · Drama · 34 menit</p></div></article>
+  <header><b>sela<span>.</span></b><p>Pekan Film Pendek<br>Jakarta, 2027</p>
+    <button id="saved" aria-pressed="false"><i class="save"></i> Tersimpan <span>0</span></button>
+  </header>
+  <section>
+    <small>Film pembuka</small>
+    <h1>Menunggu<br>Lampu Hijau</h1>
+    <p>Drama · 12 menit · Studio B</p>
+    <button id="info">Lihat sinopsis <i class="arrow"></i></button>
+  </section>
+  <div class="heading"><h2>Jadwal tayang</h2><p>Sabtu, 14 Agustus</p></div>
+  <nav aria-label="Filter ruang">
+    <button aria-pressed="true">Semua</button>
+    <button aria-pressed="false">Studio A</button>
+    <button aria-pressed="false">Studio B</button>
+    <output>3 pemutaran</output>
+  </nav>
+  <p id="empty" hidden>Belum ada film tersimpan di pilihan ini. Ubah filter atau tekan Tersimpan untuk kembali.</p>
+  <article data-room="Studio B"><time>15:30</time><div><h3>Menunggu Lampu Hijau</h3><p>Studio B · Drama · 12 menit</p></div></article>
+  <article data-room="Studio A"><time>17:00</time><div><h3>Suara di Balik Pasar</h3><p>Studio A · Dokumenter · 26 menit</p></div></article>
+  <article data-room="Studio A"><time>19:15</time><div><h3>Besok Kita Pulang</h3><p>Studio A · Drama · 34 menit</p></div></article>
+  <footer>Program fiktif · Pilihan hanya disimpan selama halaman terbuka.</footer>
 </main>
+<dialog>
+  <h2>Menunggu Lampu Hijau</h2>
+  <p>Di perjalanan pulang, Nara melihat ayahnya di halte yang sudah lama ditutup. Satu lampu merah memberinya waktu untuk memutuskan apakah ia akan turun.</p>
+  <form method="dialog"><button>Tutup</button></form>
+</dialog>
 <script>
-const rooms = document.querySelectorAll('button')
+const rooms = document.querySelectorAll('nav button')
 const films = document.querySelectorAll('article')
-for (const room of rooms) {
-  room.onclick = () => {
-    for (const item of rooms) item.setAttribute('aria-pressed',item === room)
-    let count = 0
-    for (const film of films) {
-      film.hidden = room !== rooms[0] && room.textContent !== film.dataset.room
-      if (!film.hidden) count++
-    }
-    document.querySelector('output').textContent = count + ' pemutaran'
+const saved = document.querySelector('#saved')
+const picks = new Set()
+let room = rooms[0], onlySaved = false
+function render() {
+  let count = 0
+  for (const item of rooms) item.setAttribute('aria-pressed', item === room)
+  for (const film of films) {
+    film.hidden = (room !== rooms[0] && room.textContent !== film.dataset.room) ||
+                  (onlySaved && !picks.has(film))
+    if (!film.hidden) count++
+    film.querySelector('button').setAttribute('aria-pressed', picks.has(film))
   }
+  saved.setAttribute('aria-pressed', onlySaved)
+  saved.querySelector('span').textContent = picks.size
+  document.querySelector('output').textContent = count + ' pemutaran'
+  document.querySelector('#empty').hidden = count > 0
 }
+for (const film of films) {
+  const button = document.createElement('button')
+  button.setAttribute('aria-label', 'Simpan ' + film.querySelector('h3').textContent)
+  button.innerHTML = '<i class="save"></i>'
+  button.onclick = () => {
+    if (picks.has(film)) picks.delete(film)
+    else picks.add(film)
+    render()
+    if (film.hidden) saved.focus()
+  }
+  film.append(button)
+}
+for (const item of rooms) item.onclick = () => { room = item; render() }
+saved.onclick = () => { onlySaved = !onlySaved; render() }
+document.querySelector('#info').onclick = () => document.querySelector('dialog').showModal()
+render()
 </script>
 </html>

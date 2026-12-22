@@ -8,14 +8,21 @@ A portable design and engineering skill for websites, web apps and mobile interf
 
 [Bahasa Indonesia](README.id.md) · [Download the skill](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.1.0.zip) · [Read the instructions](skills/rupa/SKILL.md) · [12 design studies](skills/rupa/references/studies.md)
 
-## One skill, two different briefs
+## Two interfaces in use
 
-| A guest replying to an invitation | A filmgoer comparing screenings |
-| --- | --- |
-| <img width="270" src="docs/rsvp.png" alt="Wedding invitation with a conditional party size field"> | <img width="270" src="docs/program.png" alt="Film schedule with studio filters and prominent times"> |
-| [RSVP](examples/rsvp.html) uses a quiet reading sequence. Only guests attending see a seat count. | [Sela](examples/program.html) anchors scanning on showtimes. A studio filter updates the count in place. |
+### Laras & Bima · Wedding invitation
 
-Download and open either HTML file locally. Both are fictional demos with no network requests. They illustrate design choices. They are not a controlled model comparison.
+![An olive and ivory invitation with a wedding portrait beside the form on desktop and above it on mobile](docs/rsvp.jpg)
+
+[View the RSVP code](examples/rsvp.html) · Guests can adjust their party size when attending. Declining removes that step.
+
+### Sela · Short film festival
+
+![A still from a night bus scene above a filterable cinema schedule on desktop and mobile](docs/program.jpg)
+
+[View the schedule code](examples/program.html) · Read the opening film's synopsis, filter by studio and bookmark screenings for the session.
+
+[Download the repository](https://github.com/hafisc/rupa-ai-skill/archive/refs/heads/main.zip) and open either HTML file in the extracted examples folder. Both demos use fictional content and work offline. [Assets and credits](examples/README.md)
 
 ## Install
 

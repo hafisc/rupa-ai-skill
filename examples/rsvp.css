@@ -1,0 +1,39 @@
+@font-face{font-family:Vows;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:Vows;src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2);font-style:italic}
+body{background:#fbf8ef;color:#283b32;font-size:15px}
+main{display:grid;grid-template-columns:54% 46%;min-height:100svh}
+header{background:linear-gradient(90deg,#13180fc2,transparent 75%),url(assets/vows.webp) 94% center/cover;display:flex;flex-direction:column;justify-content:end;padding:5vw;color:#fffaf0}
+small,header p{font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:600}
+h1,h2{font:normal min(8.2vw,140px)/.82 Vows,Georgia,serif;letter-spacing:-.055em}
+h1{margin:24px 0 32px}
+em{margin-left:.22em}
+form{width:min(80%,440px);align-self:center;justify-self:center;padding:48px 0}
+form small{color:#80623d}
+h2{font-size:clamp(36px,4.2vw,58px);line-height:1.04;margin:14px 0 10px}
+.intro,output{color:#64685e}
+section{border-block:1px solid #d5d4c9;margin:26px 0;padding:19px 0;display:grid;gap:9px}
+section p,label,button,#party,.counter{display:flex;align-items:center;gap:10px}
+section i{color:#846841}
+fieldset{margin:0;border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:12px}
+label{padding:15px 10px;cursor:pointer;justify-content:center;border:1px solid #cecfc4;border-radius:6px}
+label:has(:checked){border-color:#475c47;background:#e8ecdf}
+input{margin:0;accent-color:#354b3c;width:16px;height:16px}
+#party{justify-content:space-between;margin-top:16px}
+.counter{border:1px solid #cecfc4;border-radius:6px}
+.counter button{width:44px;height:44px;justify-content:center}
+button[type=submit]{margin-top:26px;color:white;background:#324b3d;border-radius:6px;width:100%;padding:17px 20px;justify-content:space-between}
+button[type=submit]:hover{background:#172b21}
+output{display:block;margin-top:15px;font-size:12px;text-align:center}
+@media(max-width:920px){
+  main{display:block}
+  header{height:clamp(270px,77vw,410px);padding:7vw;background-position:80% 40%}
+  h1{font-size:clamp(56px,15vw,96px);margin:15px 0 20px}
+  form{width:min(88%,500px);margin:auto;padding:28px 0}
+  h2{margin:9px 0 6px;font-size:clamp(36px,10.5vw,54px)}
+  section{margin:19px 0;padding:14px 0;gap:6px}
+  body{font-size:14px}
+  small,header p{font-size:10px}
+  label{padding:13px 5px;gap:6px}
+  button[type=submit]{margin-top:18px}
+}
