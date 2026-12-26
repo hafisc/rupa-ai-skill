@@ -36,7 +36,7 @@ Itu sudah cukup. RUPA bertanya paling banyak sekali, maksimal lima pertanyaan si
 
 ## Kenapa hasilnya tidak seragam
 
-RUPA tidak punya gaya bawaan. RUPA belajar dari [website yang diukur langsung](skills/rupa/references/studies.md) di desktop dan ponsel serta [19 aplikasi mobile](skills/rupa/references/studies-mobile.md), lalu memeriksa desain terhadap [kebiasaan yang membuat hasil AI terlihat seperti template](skills/rupa/references/patterns.md). [Warna](skills/rupa/references/color.md) diambil dari permintaan dan isi proyekmu, dan selalu datar. Gradasi hanya dipakai kalau kamu memintanya. Di dalamnya juga ada sembilan [resep interaksi](skills/rupa/references/recipes.md) yang sudah diuji, panduan [mobile](skills/rupa/references/mobile.md) untuk iOS dan Android, dan [metode motion graphic](skills/rupa/references/motion-graphic.md).
+RUPA tidak punya gaya bawaan. RUPA belajar dari [website yang diukur langsung](skills/rupa/references/studies.md) di desktop dan ponsel serta [19 aplikasi mobile](skills/rupa/references/studies-mobile.md), lalu memeriksa desain terhadap [kebiasaan yang membuat hasil AI terlihat seperti template](skills/rupa/references/patterns.md). [Warna](skills/rupa/references/color.md) diambil dari permintaan dan isi proyekmu, dan selalu datar. Gradasi hanya dipakai kalau kamu memintanya. Sebelum mendesain, RUPA [mengundi tiga susunan halaman yang berbeda](skills/rupa/references/directions.md), supaya dua proyek tidak berakhir dengan tata letak yang sama. Di dalamnya juga ada sebelas [resep interaksi](skills/rupa/references/recipes.md) yang sudah diuji, panduan [mobile](skills/rupa/references/mobile.md) untuk iOS dan Android, dan [metode motion graphic](skills/rupa/references/motion-graphic.md).
 
 ## Pemasangan
 

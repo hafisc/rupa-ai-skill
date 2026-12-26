@@ -33,7 +33,7 @@ for filename in ("README.md", "README.id.md"):
     assert set(re.findall(r"!\[.*?\]\((.*?)\)", guide)) <= {"docs/rupa.png"}
 scripts = [skill / "scripts" / name for name in
            ("inspect-layout.js", "inspect-page.js", "measure-design.js", "responsive.py", "check_project.py",
-            "scan_security.py", "render-motion.mjs", "motion_sound.py")]
+            "scan_security.py", "draw_directions.py", "render-motion.mjs", "motion_sound.py")]
 starter = [skill / "assets/motion-starter" / name for name in ("index.html", "engine.js", "scene.js")]
 files = [*scripts, *starter, skill/"SKILL.md", skill/"agents/openai.yaml", skill/"LICENSE", *refs]
 assert content(skill / "LICENSE") == content(root / "LICENSE")

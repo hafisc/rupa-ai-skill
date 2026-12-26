@@ -41,6 +41,20 @@ with sync_playwright() as driver:
     assert [i["code"] for i in page.evaluate(inspect)["issues"]] == ["covered-heading"]
     page.set_content(bar % 600)
     assert not page.evaluate(inspect)["issues"]
+    # A tail that lands on the next line, the same heading with room, and a hidden control that shows.
+    tail = '<!doctype html><style>body{margin:0}h2{margin:0;font:120px/%s Arial}p{margin:0;font:20px/1.4 Arial}</style><h2>%s</h2><p>PRIVATE words below it</p>'
+    for height, word, codes in ((".7", "Byg", ["overlapping-text"]), ("1.2", "Byg", []), (".78", "BAH", [])):
+        page.set_content(tail % (height, word))
+        before = page.content()
+        result = page.evaluate(inspect)
+        assert [i["code"] for i in result["issues"]] == codes, (height, word, result)
+        assert page.content() == before and "PRIVATE" not in str(result)
+    assert not codes
+    ghost = '<!doctype html><style>a{display:inline-block;padding:12px}%s</style><a href="#x" hidden>Call us now</a>'
+    page.set_content(ghost % "")
+    assert [i["code"] for i in page.evaluate(inspect)["issues"]] == ["hidden-but-shown"]
+    page.set_content(ghost % "[hidden]{display:none}")
+    assert not page.evaluate(inspect)["issues"]
     for name in ("rsvp", "program"):
         for width in (360, 768, 1440):
             page.set_viewport_size({"width": width, "height": 850})

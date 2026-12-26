@@ -2,6 +2,74 @@
 
 Before choosing styles, sketch two candidate reading orders in words or rough layouts. Change at least two of first visible object, navigation, spatial relationship, and primary interaction. Keep content and requirements constant. A new palette alone fails this test.
 
+## Draw before you choose
+
+An assistant left alone reaches for the same page every time, whatever the subject. Three sites built with this guide, two for a coffee shop and one for a swimming school, came out with one skeleton: the name as a giant object, a question answered with a row of choices, a shelf of drawn things, a board of facts, all on stacked color bands. Each looked fine alone. Together they were a template.
+
+So let something outside your own taste make the first proposal. Run `python3 scripts/draw_directions.py "the user's sentence and the name"`. It draws three unlike directions from the tables below, always the same three for the same words. Without Python, count the letters in the name, start at that row in each table, wrapping round, and take every fifth row for the second and third.
+
+1. Write the page you would have made anyway in one line. That is the control, not a candidate.
+2. Read each draw against what this visitor came to do. Replace one part that fights the subject and say why. If two parts fight it, drop the draw.
+3. Describe the two best in a sentence each and pick one. Choosing the control is allowed only when you can name what it does for this visitor that neither draw can.
+
+### Page form
+
+| Form | Fits when |
+|---|---|
+| One screen: everything needed fits a single composed view, no scrolling | Few facts, one action |
+| Letter: one column written by a person, the action sits inside a sentence | Trust in the owner decides |
+| Index: a long plain list of real items that drives one picture | Many comparable things |
+| Next date first: the nearest real slot is the headline and the rest follows by time | Classes, events, visits |
+| Plan of the place: a map, floor or route is the navigation | Going there is the point |
+| Picture essay: images at honest, unequal sizes with short captions | Real photographs exist |
+| Close to far: one object seen from detail to whole as the page goes on | One product or craft |
+| Questions: what people really ask, in the order they ask it | Doubt stops people |
+| One day: the work from first task to last, by the clock | The process earns the price |
+| Two sides: one half stays, the other moves | Constant thing beside changing thing |
+| Catalog wall: small consistent pictures, tight labels, no introduction | People know what they want |
+| Tool first: the search, sum or booking fills the first view and works | One question brings everybody |
+| Trade paper: the real document of this work, such as a ticket, slip, score or form | The document is known by heart |
+| Sideways strip: a sequence that runs across, with buttons and a normal order in the code | A journey, line or scale |
+
+### What is largest in the first view
+
+| Largest thing | Watch for |
+|---|---|
+| A person doing the work | Never a stranger from stock |
+| One number with its unit | It must be true |
+| A full sentence, set large | It must be worth reading |
+| An object cropped so close that it becomes a shape | Still recognizable |
+| The place at a certain hour | Light and weather agree |
+| A list, with no headline above it | First row carries the page |
+| Empty field with small exact type | The emptiness needs an edge or a color |
+| The customer's own words or request | Only if real, else write it as a question |
+| A sign, label or stamp used in this trade | Letters stay readable |
+| The name, set as a word and not turned into a toy | Short names only |
+
+### Color spread
+
+| Spread | How |
+|---|---|
+| One field for the whole page | Sections part by space and scale, not by color |
+| Plain ground, color only in the things shown | The objects are the palette |
+| Deep ground throughout | Tinted by the subject |
+| One break | Two fields, changed exactly once, where the subject changes |
+| Picture edge to edge | Type on a solid plate or a calm area |
+| Colored type on a quiet ground | Large letters carry the color |
+
+### Main gesture
+
+| Gesture | Good for |
+|---|---|
+| Read, then write or call | Services built on trust |
+| Look along and stop | Collections and pictures |
+| Compare two side by side | Choosing between few things |
+| Pick a date or seat | Limited places |
+| Type a few words | Search, names, messages |
+| Move one thing by hand | A size, distance or mix that is felt |
+| Open and go back | Many small stories |
+| Nothing but scroll | The order itself persuades |
+
 ## Same industry, different needs
 
 | Context | Start with | Defining behavior | On a phone |

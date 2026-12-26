@@ -84,7 +84,7 @@
   let display = null, gradientText = 0, blurred = 0, shadows = 0, eyebrows = 0, headings = 0
   let pills = 0, controls = 0, arrows = 0, sticky = 0, stripes = 0, boxes = 0, italicAccent = 0, mono = 0, chars = 0
   let gradients = 0, looping = 0, violet = 0, violetControls = 0
-  const pairs = new Map(), texts = [], layers = []
+  const pairs = new Map(), texts = [], layers = [], spots = {left: 0, center: 0, right: 0, other: 0}
   const isViolet = ([r, g, b]) => b > 150 && b - g > 60 && r > 70 && b > r && r - g > -10
   const seen = Array.from(document.body?.querySelectorAll('*') || []).slice(0, limit)
   const drawn = new Set()
@@ -108,6 +108,12 @@
       if (behind) {
         const large = size >= 24 || (size >= 18.66 && Number(s.fontWeight) >= 700)
         texts.push({node, x: box.x + box.width / 2, y: box.y + box.height / 2, key: hex(ink) + hex(behind) + large, pair: {ink: hex(ink), ground: hex(behind), ratio: round(contrast(ink, behind), 2), px: round(size), needs: large ? 3 : 4.5}})
+      }
+      if (own.length > 1 && size >= vw * 0.028) {
+        const range = document.createRange()
+        range.selectNodeContents([...node.childNodes].find(n => n.nodeType === 3 && n.data.trim()))
+        const line = range.getBoundingClientRect(), mid = (line.left + line.right) / 2 / vw
+        spots[line.left < vw * 0.12 && mid < 0.45 ? 'left' : Math.abs(mid - 0.5) < 0.06 ? 'center' : mid > 0.55 ? 'right' : 'other']++
       }
       if (/[→↗➔➜]\s*$/.test(own) && node.closest('a,button')) arrows++
       if (own.length > 1 && (!display || size > display.px)) display = {
@@ -221,6 +227,13 @@
   if (arrows > 3) flag('arrow-suffixes', arrows)
   if (chars && mono / chars > 0.12 && !/mono/i.test(lead)) flag('mono-as-decoration', share(mono, chars))
   if (aligns.get('center') / (chars || 1) > 0.6) flag('mostly-centered', share(aligns.get('center'), chars))
+  // Habits of assistant-built pages: every large line starts in one place, and a small quiz greets each visitor.
+  const lines = spots.left + spots.center + spots.right + spots.other, most = Math.max(spots.left, spots.center, spots.right)
+  if (vw > 1000 && lines > 4 && most / lines > 0.75) flag('one-heading-spot', share(most, lines))
+  const early = [...document.querySelectorAll('[role=radiogroup],[role=tablist],input[type=range]')].concat(
+    [...document.querySelectorAll('input[type=radio]')].filter((n, i, all) => all.filter(o => o.name === n.name).length > 2))
+    .filter(n => n.getClientRects().length && n.getBoundingClientRect().top + scrollY < vh * 2)
+  if (options.expressive && early.length) flag('early-picker', early.length)
   // Small type beside a large picture or drawn lettering is a composition, not a lack of nerve.
   const pictured = seen.some(n => {
     if (!n.matches('svg,img,canvas,video')) return false
@@ -241,7 +254,7 @@
     color: {canvas: canvasColor, fields: top(fields), inks: top(inks, 5), accents: accents.slice(0, 6).map(c => c.value),
             pairs: [...pairs.values()].sort((a, b) => a.ratio / a.needs - b.ratio / b.needs).slice(0, 6)},
     shape: {boxes, radii: top(radii, 4), controls, pills, shadows, blurred, gradients},
-    layout: {headings, eyebrows, twinRows, sticky},
+    layout: {headings, eyebrows, twinRows, sticky, spots},
     media: {images: document.images.length, videos: document.querySelectorAll('video').length,
             canvases: document.querySelectorAll('canvas').length, svgs: document.querySelectorAll('svg').length},
     motion: {looping, running: document.getAnimations ? document.getAnimations().length : null,

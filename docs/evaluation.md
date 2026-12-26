@@ -32,6 +32,9 @@ What it changed in 0.4.0:
 - All three coffee sites chose the same pun on the name and the same blue with a warm yellow or apricot. The guide now asks for three ideas from different parts of the subject and names that palette as a habit.
 - Color is flat unless the user asks otherwise. This rule was written after the last run started. The swimming site was built after it and contains no gradient. That agent could also read the maintainer's own request for flat color, so the guide alone has not been proven to cause the result.
 - The swimming site's text overflow led to a large-text check, advice on units and wrapping, and repairs to three of RUPA's own recipes, Window, Dial and Plates, which had the same fault. The advice was tried on that page and cleared it. The page itself was left as built.
+- Laid side by side, three sites built with RUPA for two unrelated subjects shared one skeleton: the name as a giant object, a question with a row of choices, a shelf of drawings and a board of facts. The coffee site built without RUPA had the row of choices too, so it is partly the assistant's habit. Only one of 21 live brand sites did it. RUPA now draws three unlike page directions before designing and names this habit.
+
+After that change the maintainer's assistant built the swimming site a second time from the same sentence. The draw led to a page of children's questions in one flat orange, where scrolling is the jump from the board into the water. It shares no section with the first version. This was not an independent test: the builder knew the first page and what was being tested. It also exposed two faults the inspector had missed, a letter tail over the next line and a hidden button that showed, and both are now detected.
 
 ## Reproducible paired study
 

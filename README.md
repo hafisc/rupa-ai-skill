@@ -36,7 +36,7 @@ That is enough. RUPA asks at most once, up to five short questions, and only whe
 
 ## Why the results differ
 
-RUPA has no house style. It reasons from [live websites measured](skills/rupa/references/studies.md) at desktop and phone width and from [19 mobile apps](skills/rupa/references/studies-mobile.md), then checks the design against [habits that give away template work](skills/rupa/references/patterns.md). [Color](skills/rupa/references/color.md) comes from your request and your subject and stays flat. You get a gradient only if you ask for one. RUPA includes nine tested [interaction recipes](skills/rupa/references/recipes.md), [mobile](skills/rupa/references/mobile.md) guidance for iOS and Android and a [method for motion graphics](skills/rupa/references/motion-graphic.md).
+RUPA has no house style. It reasons from [live websites measured](skills/rupa/references/studies.md) at desktop and phone width and from [19 mobile apps](skills/rupa/references/studies-mobile.md), then checks the design against [habits that give away template work](skills/rupa/references/patterns.md). [Color](skills/rupa/references/color.md) comes from your request and your subject and stays flat. You get a gradient only if you ask for one. Before designing it [draws three unlike page directions](skills/rupa/references/directions.md), so two projects do not end up with the same layout. RUPA includes eleven tested [interaction recipes](skills/rupa/references/recipes.md), [mobile](skills/rupa/references/mobile.md) guidance for iOS and Android and a [method for motion graphics](skills/rupa/references/motion-graphic.md).
 
 ## Install
 

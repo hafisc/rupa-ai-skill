@@ -41,6 +41,12 @@ Set expressive only for campaign, brand, portfolio and event pages, where small 
 
 A signal is a question. Strong products trip one or two: a clay accent may be the brand, mono may be the right voice for code. Several together on a new design usually mean nobody chose. Answer each with a reason from the subject or change it. Never edit a page only to silence the script.
 
+Two signals watch for the assistant's own habits: `one-heading-spot`, when more than three quarters of the large lines start in the same place, and `early-picker`, when an expressive page opens with a row of choices.
+
+## Drawing directions
+
+`python3 scripts/draw_directions.py "request and name"` prints three unlike page directions from the tables in [directions](directions.md). It reads only that file, uses no network and gives the same three for the same words.
+
 ## Security scan
 
 Run `python3 scripts/scan_security.py PROJECT` on a trusted checkout. It reads tracked files, new files git does not ignore, or the whole folder when there is no git. It reports rule, severity, file, line and what to check, and never prints a matched value. Add `--fail-on high` in CI. It finds known dangerous patterns such as committed keys, string-built SQL, disabled TLS checks and unsafe HTML. It cannot see a missing permission check, so the denied-access tests in [security](security.md) still decide.

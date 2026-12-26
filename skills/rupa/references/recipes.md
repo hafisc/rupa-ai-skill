@@ -1,6 +1,6 @@
 # Interaction recipes
 
-Nine small builds seen in some form on strong sites, rewritten from scratch without libraries. Each works with a keyboard, with reduced motion and when the newer CSS is missing. The RUPA repository runs every block below in Chromium. Change the shapes, timing and copy to fit the idea. Pasting two of them unchanged into one page produces a new kind of template.
+Eleven small builds seen in some form on strong sites, rewritten from scratch without libraries. Each works with a keyboard, with reduced motion and when the newer CSS is missing. The RUPA repository runs every block below in Chromium. Change the shapes, timing and copy to fit the idea. Pasting two of them unchanged into one page produces a new kind of template.
 
 Pick one as the page's memorable moment. Spend the remaining effort on type, content and states.
 
@@ -15,6 +15,8 @@ Pick one as the page's memorable moment. Spend the remaining effort on type, con
 | An object to celebrate | 7 Ring |
 | A choice that should be felt | 8 Flood |
 | A few chapters, each with its own color | 9 Plates |
+| A sentence worth hearing | 10 Spoken line |
+| One product, several things to say | 11 Held object |
 
 Scroll-driven CSS became available in all major engines in late 2026, so older browsers still need the static state. Every block starts from that state and adds movement inside `@supports`. When a project already has GSAP or Motion, use it and keep the same fallbacks.
 
@@ -316,6 +318,70 @@ Each chapter is one flat color that slides over the last. It is only sticky posi
 ```
 
 A sticky plate taller than the screen hides its own last lines. The height condition uses rem, so it switches off on short screens and for people with large text. Keep each plate to what fits, or leave it unpinned.
+
+## 10 Spoken line
+
+One sentence that is read aloud by the scroll. Each word takes its full ink as it is reached. The waiting ink is already readable, so nobody has to wait for the text.
+
+```html
+<section class="spoken">
+  <p><span style="--i:0">Kami</span> <span style="--i:1">menjahit</span> <span style="--i:2">satu</span> <span style="--i:3">jaket</span> <span style="--i:4">untuk</span> <span style="--i:5">satu</span> <span style="--i:6">orang,</span> <span style="--i:7">lalu</span> <span style="--i:8">menyimpan</span> <span style="--i:9">polanya.</span></p>
+</section>
+<style>
+  .spoken { background: #f3c9d3; color: #4a0f24; }
+  .spoken p { margin: 0; padding: 18vh 5vw; max-width: 14ch; font-size: min(11vw, 8rem); line-height: 1; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .spoken { height: 220svh; view-timeline: --spoken; }
+      .spoken p { position: sticky; top: 0; }
+      .spoken span { animation: ink linear both; animation-timeline: --spoken;
+        animation-range: contain calc(var(--i) * 8%) contain calc(var(--i) * 8% + 6%); }
+      @keyframes ink { from { color: #b2566f; } }
+    }
+  }
+</style>
+```
+
+Use it for a sentence worth hearing, once. Ten to fifteen words is the limit. If the owner would not say it aloud, set it as plain text.
+
+## 11 Held object
+
+One thing stays in the middle while flat fields pass behind it and the words beside it change. The edge of each field does the animating, so it works without a script or new CSS.
+
+```html
+<section class="held">
+  <div class="thing"><svg viewBox="0 0 200 200" role="img" aria-label="Gasing kayu dilihat dari atas"><circle cx="100" cy="100" r="96" fill="#7a3b12"/><circle cx="100" cy="100" r="78" fill="#d98a2b"/><path d="M100 22a78 78 0 0 1 67.5 39L100 100zM167.5 139A78 78 0 0 1 100 178V100zM32.5 139A78 78 0 0 1 32.5 61L100 100z" fill="#7a3b12"/><circle cx="100" cy="100" r="26" fill="#f6dfb4"/><circle cx="100" cy="100" r="9" fill="#7a3b12"/></svg></div>
+  <article><h3>Dibubut</h3><p>Kayu sawo dari pohon tua, diputar pelan sampai bulat.</p></article>
+  <article><h3>Ditimbang</h3><p>Pakunya digeser sampai gasing berdiri tanpa goyang.</p></article>
+  <article><h3>Dilempar</h3><p>Talinya dua depa. Putaran terlama kami empat menit.</p></article>
+</section>
+<style>
+  .held .thing { position: sticky; top: 0; z-index: 1; height: 100svh; margin-bottom: -100svh; display: grid; place-items: center; pointer-events: none; }
+  .held .thing svg { width: min(34vw, 62svh); }
+  .held article { box-sizing: border-box; min-height: 100svh; padding: 2rem 4vw; display: grid; align-items: center; gap: 1rem; grid-template-columns: minmax(0, 1fr) min(34vw, 62svh) minmax(0, 1fr); }
+  .held h3 { margin: 0; font-size: min(5.5vw, 5rem); line-height: 1; }
+  .held p { margin: 0; grid-column: 3; max-width: 22ch; font-size: 1.25rem; line-height: 1.4; }
+  .held article:nth-of-type(1) { background: #bfe0d2; color: #12382b; }
+  .held article:nth-of-type(2) { background: #f0b7a4; color: #4b1407; }
+  .held article:nth-of-type(3) { background: #1b3a5c; color: #e4eef7; }
+  @media (max-width: 700px) {
+    .held .thing { height: 50svh; margin-bottom: -50svh; }
+    .held .thing svg { width: min(64vw, 40svh); }
+    .held article { padding: 52svh 1.25rem 2rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .held h3 { font-size: min(13vw, 4rem); }
+    .held p { grid-column: 1; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .held { view-timeline: --held; }
+      .held svg { animation: spin linear both; animation-timeline: --held; }
+      @keyframes spin { to { rotate: 1turn; } }
+    }
+  }
+</style>
+```
+
+The object needs an outline that reads on every field, so test it against each color. Let it do what the real thing does as it moves: a top turns, a kettle does not.
 
 ## Before you ship any of them
 

@@ -14,6 +14,7 @@ jobs:
         run: |
           python3 tests/package.py
           test -z "$(git status --porcelain -- packages)"
+          python3 tests/directions.py
           python3 tests/benchmark.py 1
       - name: Run offline fixtures
         run: |

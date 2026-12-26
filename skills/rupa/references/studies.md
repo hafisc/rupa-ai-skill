@@ -49,6 +49,23 @@ Seventeen brand sites opened at 1440×900 on 26 December 2026 and read by the sc
 | [Fishwife](https://eatfishwife.com/) tinned fish | Red, green and yellow lifted from the printed tins on a quiet page | Let the packaging be the palette and keep the frame silent |
 | [Graza](https://www.graza.co/) olive oil | Lime, yellow and olive ink, with a hand-drawn olive that drips | Ingredient colors, and one small loop with a joke in it |
 
+## How the page is built, measured
+
+Twenty-one brand sites were scrolled through at 1440×900 on 26 December 2026. The ten below each had a skeleton of their own. Several shops among the rest were built alike, and two sites never got past their loader. Only [Ghia](https://www.drinkghia.com/) put a row of choices in the first two screens, and it filters products.
+
+| Site | Skeleton | What the scroll does |
+|---|---|---|
+| [Oryzo](https://oryzo.ai/) | One object, dead center, for the whole visit | The room around it goes from workbench to dark, short claims take turns on each side |
+| [Casa Momo](https://www.casamomo.at/) | Photograph, then one sentence, then rooms | The sentence takes its ink word by word, a picture grows out of a rounded window |
+| [Fine Acts](https://fineacts.co/) | One huge word per field, then a list | "We" stays at the left while the phrases that finish it are inked one at a time |
+| [Lando Norris](https://landonorris.com/) | Portrait, statement, scattered photographs | Solid blocks slide off a paragraph in capitals, a signature is drawn |
+| [Dwell](https://dwell.au/) | A film told in single words on a dark field | "rent or buy" fills a whole screen, then the answer |
+| [Graza](https://www.graza.co/) | Photograph, products, one long pale field | A drop of oil falls from drawing to drawing |
+| [Starface](https://starface.world/) | The name stands on its side in a rail, a wall of plates beside it | Almost nothing. The wall is the show |
+| [Poolsuite](https://poolsuite.net/) | One screen that never scrolls | Nothing. The player works |
+| [Teenage Engineering](https://teenage.engineering/) | A wall of objects with no headline | Almost nothing |
+| [Are.na](https://www.are.na/) | A letter, with an index that stays | The demonstration changes beside the index |
+
 ## Read across the set
 
 - 21 expressive sites: largest type had a median of 11vw, line height 1.0, tracking −0.02em. 13 product sites: 4.4vw. Both are right for their job. Four percent on a campaign page looks timid. Eleven percent in a tool wastes the screen.

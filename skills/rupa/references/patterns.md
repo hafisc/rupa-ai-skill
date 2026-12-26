@@ -2,7 +2,7 @@
 
 Slop is a decision nobody made. Each pattern here appears on good sites too, chosen for a reason. Ask for the reason. If there is none, repair it. Counting three or more unexplained signals in the first two screens means the direction is wrong, so go back to [expression](expression.md) instead of removing them one by one.
 
-Avoid the escape route as well. Models told to avoid the first wave drift into the second, which is now just as recognizable.
+Avoid the escape routes as well. Models told to avoid the first wave drift into the second, and careful ones into the third.
 
 ## First wave: the template
 
@@ -35,6 +35,24 @@ Avoid the escape route as well. Models told to avoid the first wave drift into t
 | Arrow after every link, dots between every fact | Keep one meaning per symbol | Leaving the site, ordered path |
 | Bento grid with thin content | Fewer, larger, honest blocks | Tiles really differ in kind |
 | Colored stripe on the left of each card | Remove unless you can name its meaning in one word | Status or owner |
+
+## Third wave: the assistant's own page
+
+This one has no famous name yet. Sites that assistants built for unrelated subjects, with and without this guide, were laid side by side in December 2026. Colors and drawings differed. The skeleton did not.
+
+| Signal | Repair and test | Reason to keep |
+|---|---|---|
+| "How long have you got?" or "How far along are you?" with four or five choices near the top. In four of four test pages, in one of 21 live brand sites | Say the most useful answer outright. Move choosing to where something is really chosen | The choice changes a price, a date or a stock count |
+| The name turned into a giant toy: split, floated, built from objects | Let a person, a number, a sentence or a place be the largest thing | The mark already exists and is loved |
+| Every large line starts at the same left edge at the same size | Give each part the form its content has. Some parts need no heading | Reference pages people scan |
+| A shelf of drawn objects, each with a name and a joke | Show one thing properly, or put each beside the fact it proves | A real catalog |
+| A board of facts with half the lines empty | Say what is known in one sentence and keep the owner's missing facts in the handover | The page is an internal draft |
+| A form written as a letter that ends in WhatsApp | A phone link and one line telling people what to mention | The answers save real back and forth |
+| Everything loops gently and nothing answers the scroll | Stop the loops and let the page change once because someone moved | A calm reading page |
+
+Colored bands are not on this list. Eight of the same 21 sites stack four or more. The fault is repeating one block inside them.
+
+When three of these appear together, change the page form with the draw in [directions](directions.md). New colors will not help.
 
 ## Copy
 

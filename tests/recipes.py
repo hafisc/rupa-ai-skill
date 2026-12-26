@@ -9,8 +9,9 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 text = (root / "skills/rupa/references/recipes.md").read_text(encoding="utf8")
 blocks = {title: code for title, code in
-          re.findall(r"## \d (\w[^\n]*)\n.*?```html\n(.*?)```", text, re.S)}
-assert list(blocks) == ["Window", "Floor type", "Repaint", "Pinned steps", "Grow into detail", "Dial", "Ring", "Flood", "Plates"]
+          re.findall(r"## \d+ (\w[^\n]*)\n.*?```html\n(.*?)```", text, re.S)}
+assert list(blocks) == ["Window", "Floor type", "Repaint", "Pinned steps", "Grow into detail", "Dial", "Ring", "Flood", "Plates",
+                        "Spoken line", "Held object"]
 PHOTO = """<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#486"/></svg>"""
 HOST = "http://recipe.test/"
 
@@ -50,7 +51,7 @@ with sync_playwright() as driver:
     for name in blocks:
         for options in ({"viewport": {"width": 360, "height": 740}}, {"reduced_motion": "reduce"}, {"java_script_enabled": False}):
             page = open_page(name, **options)
-            assert page.locator("h1,h2,h3,legend,[role=slider],figcaption,li").first.is_visible(), (name, options)
+            assert page.locator("h1,h2,h3,legend,[role=slider],figcaption,li,.spoken p").first.is_visible(), (name, options)
             if "viewport" in options:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
             done(page)
@@ -159,6 +160,39 @@ with sync_playwright() as driver:
         tops = page.eval_on_selector_all(".plates article", "n => n.map(x => Math.round(x.getBoundingClientRect().top))")
         assert not pinned or (tops[0] == 0 and tops[1] == 0 and tops[2] > 0), tops
         done(page)
+    page = open_page("Spoken line")
+    inks = "n => n.map(x => getComputedStyle(x).color)"
+    first = page.eval_on_selector_all(".spoken span", inks)
+    assert set(first) == {"rgb(178, 86, 111)"}, first
+    scroll(page, 480)
+    middle = page.eval_on_selector_all(".spoken span", inks)
+    assert middle[0] == "rgb(74, 15, 36)" and middle[-1] == "rgb(178, 86, 111)", middle
+    scroll(page, 960)
+    assert set(page.eval_on_selector_all(".spoken span", inks)) == {"rgb(74, 15, 36)"}
+    done(page)
+    page = open_page("Spoken line", reduced_motion="reduce")
+    assert set(page.eval_on_selector_all(".spoken span", inks)) == {"rgb(74, 15, 36)"}
+    assert page.locator(".spoken").evaluate("n => n.offsetHeight") < 1000
+    done(page)
+
+    for size in ({"width": 1280, "height": 800}, {"width": 360, "height": 740}, {"width": 390, "height": 844}):
+        page = open_page("Held object", viewport=size)
+        spots, grounds = set(), set()
+        for step in range(3):
+            scroll(page, step * size["height"])
+            box, ground, clash = page.evaluate("""() => {
+              const r = document.querySelector('.held .thing').getBoundingClientRect(), s = document.querySelector('.held svg').getBoundingClientRect()
+              const mid = [s.x + s.width / 2, s.y + s.height / 2], half = document.querySelector('.held svg').clientWidth / 2
+              const words = [...document.querySelectorAll('.held h3, .held p')].flatMap(n => { const q = document.createRange(); q.selectNodeContents(n); return [...q.getClientRects()] })
+              const hit = words.filter(w => Math.hypot(Math.max(w.left - mid[0], 0, mid[0] - w.right), Math.max(w.top - mid[1], 0, mid[1] - w.bottom)) < half - 1)
+              return [[Math.round(r.x), Math.round(r.y)].join(), getComputedStyle(document.elementsFromPoint(4, 4).find(n => n.localName === 'article')).backgroundColor, hit.length]
+            }""")
+            spots.add(box)
+            grounds.add(ground)
+            assert not clash, (size, step, "the object covers words")
+        assert len(spots) == 1 and len(grounds) == 3, (size, spots, grounds)
+        done(page)
+
     enlarge = runpy.run_path(str(root / "skills/rupa/scripts/responsive.py"))["inspect_large_text"]
     for name in blocks:
         page = open_page(name)
@@ -167,7 +201,7 @@ with sync_playwright() as driver:
         done(page)
     # Every ink in the color recipes stays readable on its own field.
     probe = (root / "skills/rupa/scripts/measure-design.js").read_text(encoding="utf8")
-    for name in ("Repaint", "Flood", "Plates"):
+    for name in ("Repaint", "Flood", "Plates", "Spoken line", "Held object"):
         page = open_page(name)
         for choice in range(max(1, page.locator("input").count())):
             if page.locator("input").count():
@@ -177,4 +211,4 @@ with sync_playwright() as driver:
             assert not {"weak-contrast", "unasked-gradient"} & codes, (name, choice, codes)
         done(page)
     browser.close()
-print("9 recipes: behavior, keyboard, reduced motion, no-script and 360px checks passed")
+print("11 recipes: behavior, keyboard, reduced motion, no-script and 360px checks passed")

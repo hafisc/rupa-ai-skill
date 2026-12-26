@@ -27,7 +27,7 @@ The first layout, font and palette that come to mind are the ones that come to m
 | Density | One thing per screen | Everything at once |
 | Energy | Still | Reacts to hand, scroll or time |
 
-A pun on the name is usually the first answer too. Three separate builds for a coffee shop called Sela, which means gap, all split the word around an opening, asked how long you can stay and painted it blue and apricot. Two of them had read this page. Write three ideas that come from different parts of the subject, such as the work, the place and the people, and say why the winner beats the other two.
+A pun on the name is usually the first answer too. Three separate builds for a coffee shop called Sela, which means gap, all split the word around an opening, asked how long you can stay and painted it blue and apricot. Two of them had read this page. Draw three unlike starting points with the script in [directions](directions.md) before settling. Then write three ideas that come from different parts of the subject, such as the work, the place and the people, and say why the winner beats the other two.
 
 Do not pick extremes on every axis. One or two pushed far, the rest held steady, reads as intent.
 
@@ -90,6 +90,6 @@ Change the move between sections when the reader's task changes. Repeating one b
 
 ## 7 The one moment
 
-Choose where the memorable thing happens and build it properly, see [recipes](recipes.md). Everything around it gets quieter so that it can be noticed.
+Choose where the memorable thing happens and build it properly, see [recipes](recipes.md). It does not have to be something to click. On most strong sites it is what the page does while someone scrolls. Everything around it gets quieter so that it can be noticed.
 
 Before going further, take a screenshot, hide the logo and ask what kind of business this is and what it sells. If the answer is "a startup", return to step 1.

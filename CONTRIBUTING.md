@@ -10,6 +10,7 @@ Use Python 3.10+, Git and a virtual environment. Install Playwright and Chromium
 python -m pip install playwright==1.62.0 numpy scipy imageio-ffmpeg
 python -m playwright install chromium
 python tests/package.py
+python tests/directions.py
 python tests/layout.py
 python tests/automation.py
 python tests/browser.py

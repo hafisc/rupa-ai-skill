@@ -34,7 +34,7 @@ Links below are a library, not a reading list. Start with the first column and o
 
 | Job | Read first | Often added |
 |---|---|---|
-| One page or small site | PRD, expression, color, template review, quality | A recipe, mobile, art direction |
+| One page or small site | PRD, expression, directions, color, template review, quality | A recipe, mobile, art direction |
 | App with accounts or shared data | Flow, PRD, expression, color, mobile studies, mobile, security, quality | Stacks, interactions, system |
 | App on one device, no server | PRD, expression, color, mobile, the no-server part of security, quality | Mobile studies, interactions, a recipe |
 | Tool or dashboard | PRD, foundations, color, interactions, template review, quality | Web studies, system, security |
@@ -47,7 +47,7 @@ For one page the notes in the table are enough. The other links answer a questio
 1. **Task.** Who acts, what they decide, the main object, the hardest content state. For supplied screens separate defects you can see from guesses.
 2. **Evidence.** Look at real products with [research](references/research.md). Reason from the measured [web studies](references/studies.md) or [mobile studies](references/studies-mobile.md). Learn a decision, never copy a page.
 3. **Idea.** Use [expression](references/expression.md) to find one idea from the subject's own world and to choose loudness, type, color and one memorable moment. Write down your first instinct and move away from it. Build the [color](references/color.md) from the request and the subject. Keep it flat: no gradient unless the user asks for one. [Creative direction](references/creative.md) helps with an existing brand.
-4. **Structure.** Describe two [layouts](references/directions.md) in a sentence each that would differ even in grayscale, and choose. Build one representative screen with real text using [foundations](references/foundations.md) and [composition](references/design.md).
+4. **Structure.** Run `scripts/draw_directions.py` with the request and the name, because an assistant's own first page is nearly always the same page. Judge the three draws with [directions](references/directions.md), describe the best two in a sentence each and choose. Build one representative screen with real text using [foundations](references/foundations.md) and [composition](references/design.md).
 5. **Material.** Use [art direction](references/art.md) and the [asset workflow](references/assets.md). Food, places, craft and physical goods must be visible in the first view. Use supplied, licensed or generated pictures, or an illustration drawn with care. No emoji icons and no crude shapes pretending to be photographs.
 6. **Behavior.** Map [interactions](references/interaction.md) to states and recovery. Adapt a tested [recipe](references/recipes.md) for the memorable moment, use [motion](references/motion.md) where movement explains something. A phone gets its own layout, see [mobile](references/mobile.md).
 7. **Second look.** Run the [template review](references/patterns.md) on the rendered screen before making more of them. Then set [tokens and components](references/system.md).

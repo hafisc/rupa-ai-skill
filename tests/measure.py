@@ -75,6 +75,14 @@ with sync_playwright() as driver:
     assert "unasked-gradient" not in measure(stepped)[1]
     after = HEAD + "i{position:relative;display:block;height:200px}i::after{content:'';position:absolute;inset:0;background:linear-gradient(red,blue)}</style><p>PRIVATE</p><i></i>"
     assert "unasked-gradient" in measure(after)[1]
+    # Large lines that always start in one place, and a quiz in the first two screens of a campaign page.
+    big = HEAD + "h2{margin:0;font-size:60px;padding:0 4vw}@@</style>" + "<h2>PRIVATE line</h2><p>PRIVATE</p>" * 6
+    assert "one-heading-spot" in measure(big.replace("@@", ""))[1]
+    assert "one-heading-spot" not in measure(big.replace("@@", "h2:nth-of-type(3n){text-align:center}h2:nth-of-type(3n+1){text-align:right}"))[1]
+    quiz = HEAD + "div{height:@@px}</style><h1>PRIVATE</h1><div></div>" + "".join(f"<label><input type=radio name=q>PRIVATE {n}</label>" for n in range(4))
+    assert "early-picker" in measure(quiz.replace("@@", "300"), {"expressive": True})[1]
+    assert "early-picker" not in measure(quiz.replace("@@", "300"))[1]
+    assert "early-picker" not in measure(quiz.replace("@@", "2400"), {"expressive": True})[1]
     # Contrast is only judged on a known solid ground.
     faint = HEAD + "div{padding:9px;@@}p{color:#999}</style><div><p>PRIVATE</p></div>"
     assert "weak-contrast" in measure(faint.replace("@@", "background:#fff"))[1]
