@@ -18,6 +18,8 @@ reports = scan(page, widths=(360, 768, 1280),
 
 Use publicPage only for intended public indexed content. Supply actual project root variables and an optional byteBudget in bytes only if agreed. Omit irrelevant options. The wrapper resizes and restores the viewport in finally. The application may change state or make requests on resize. Prefer offline fixtures or isolated staging. Use prepare(page, width) to wait for known app state or reset a fixture where needed. For other hosts evaluate the reviewed inspect-page.js function with the same options and inspect-layout.js without arguments if allowed.
 
+For larger text run `inspect_large_text(page, width=360)` from the same file. It doubles the root text size, reports `overflow` and the elements in `past` the right edge, then restores the page. `grew` is the share of text that followed: near 0 means sizes are in `px` and ignore the reader's setting. It cannot trigger `rem` breakpoints, so confirm on a real phone.
+
 - Layout checks report overflow, target size, duplicate identifiers, covered headings, image and naming issues. Read review.md for details.
 - Page checks report language, headings, landmark and ARIA reference hints, asset availability and dimensions, same-document fragments, viewport and optional SEO and token checks. Index is zero-based in each selector group or supplied token list. Check the referenced element manually.
 - Asset dimensions may be reserved by CSS. Hash routers and named anchors can generate fragment warnings. No external link crawling occurs. Validate link destinations separately where permitted.
@@ -32,6 +34,8 @@ measure-design.js reads the rendered page and returns type, color, shape, layout
 probe = (scripts / "measure-design.js").read_text(encoding="utf8")
 result = page.evaluate(probe, {"expressive": True})
 ```
+
+Pass `"gradient": True` only when the user asked for a gradient, otherwise every blend is reported as `unasked-gradient`. `color.pairs` lists the weakest text and ground pairs that sit on a known solid color. Text over pictures still needs your eyes.
 
 Set expressive only for campaign, brand, portfolio and event pages, where small type is a weakness. Run it on a reference and on your own page after fonts and loaders finish.
 

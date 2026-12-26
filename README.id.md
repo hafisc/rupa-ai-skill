@@ -36,23 +36,40 @@ Itu sudah cukup. RUPA bertanya paling banyak sekali, maksimal lima pertanyaan si
 
 ## Kenapa hasilnya tidak seragam
 
-RUPA tidak punya gaya bawaan. RUPA belajar dari [website yang diukur langsung](skills/rupa/references/studies.md) di desktop dan ponsel serta [19 aplikasi mobile](skills/rupa/references/studies-mobile.md), lalu memeriksa desain terhadap [kebiasaan yang membuat hasil AI terlihat seperti template](skills/rupa/references/patterns.md). Di dalamnya juga ada tujuh [resep interaksi](skills/rupa/references/recipes.md) yang sudah diuji, panduan [mobile](skills/rupa/references/mobile.md) untuk iOS dan Android, dan [metode motion graphic](skills/rupa/references/motion-graphic.md).
+RUPA tidak punya gaya bawaan. RUPA belajar dari [website yang diukur langsung](skills/rupa/references/studies.md) di desktop dan ponsel serta [19 aplikasi mobile](skills/rupa/references/studies-mobile.md), lalu memeriksa desain terhadap [kebiasaan yang membuat hasil AI terlihat seperti template](skills/rupa/references/patterns.md). [Warna](skills/rupa/references/color.md) diambil dari permintaan dan isi proyekmu, dan selalu datar. Gradasi hanya dipakai kalau kamu memintanya. Di dalamnya juga ada sembilan [resep interaksi](skills/rupa/references/recipes.md) yang sudah diuji, panduan [mobile](skills/rupa/references/mobile.md) untuk iOS dan Android, dan [metode motion graphic](skills/rupa/references/motion-graphic.md).
 
 ## Pemasangan
 
 Periksa [isi folder skill](skills/rupa) lebih dulu. Tidak ada yang berjalan otomatis saat dipasang.
 
-- **Claude Code**: salin folder rupa ke .claude/skills/rupa di proyek, atau ~/.claude/skills/rupa untuk semua proyek.
-- **Claude**: unggah ZIP di tempat mengelola skill.
-- **ChatGPT**: jika tersedia, buka Plugins → Skills → Add. Jika belum, lampirkan SKILL.md dan referensi yang relevan ke percakapan.
-- **Codex**: masukkan permintaan ini.
+**Claude Code** (2.1.275 atau lebih baru), ketik di dalam sesi:
 
 ```text
-$skill-installer install https://github.com/hafisc/rupa-ai-skill/tree/main/skills/rupa
+/plugin install rupa --marketplace hafisc/rupa-ai-skill
 ```
+
+**Codex, Cursor, OpenCode, dan lainnya**, dari folder proyek dengan Node terpasang:
+
+```sh
+npx skills add hafisc/rupa-ai-skill
+```
+
+**Claude di web atau desktop**: unduh [ZIP](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.4.0.zip), nyalakan code execution di Settings → Capabilities, lalu unggah ZIP di tempat mengelola skill.
+
+**ChatGPT**: jika tersedia, buka Plugins → Skills → Add. Jika belum, lampirkan SKILL.md dan referensi yang relevan ke percakapan.
+
+**Manual**: ekstrak ZIP lalu salin folder rupa ke .claude/skills di proyek, atau ke folder skill yang dibaca asistenmu.
+
+### Proyek pertamamu
+
+RUPA cukup dipasang sekali, tidak perlu di tiap proyek. Perintah Claude Code di atas berlaku untuk semua proyek. Kalau lewat npx, tambahkan `-g` untuk semua proyek, atau tanpa `-g` untuk folder yang sedang dibuka saja.
+
+1. Buat folder kosong untuk web atau aplikasi baru, lalu buka asistenmu di folder itu. Untuk proyek yang sudah ada, buka saja foldernya.
+2. Tulis yang kamu mau, misalnya "Pakai RUPA untuk bikin web kedai kopi". Di Claude Code kamu juga bisa memanggil namanya: `/rupa:rupa` kalau dipasang sebagai plugin, atau `/rupa` kalau disalin manual, lalu tulis permintaanmu.
+3. Jawab pertanyaannya kalau ada. Hasilnya muncul di folder itu, lengkap dengan cara membukanya.
 
 ## Batasannya
 
-Tidak ada skill yang bisa menjamin aplikasi bebas celah, jadi RUPA melaporkan apa yang sudah dan belum diuji. Pemasangan di tiap platform, hasil di ponsel sungguhan, dan perbandingan antar model belum diverifikasi secara independen untuk versi ini. Lihat [kompatibilitas](docs/compatibility.md).
+Tidak ada skill yang bisa menjamin aplikasi bebas celah, jadi RUPA melaporkan apa yang sudah dan belum diuji. Yang sudah dicek di tiap platform ada di [kompatibilitas](docs/compatibility.md). Hasil di ponsel sungguhan belum diverifikasi.
 
-[Perubahan](CHANGELOG.md) · [Pengujian](CONTRIBUTING.md) · [Checksum](packages/rupa-0.4.0.zip.sha256) · [MIT](LICENSE)
+[Perubahan](CHANGELOG.md) · [Pengujian](CONTRIBUTING.md) · [Checksum](packages/rupa-0.4.0.zip.sha256) · [Keamanan](SECURITY.md) · [MIT](LICENSE)

@@ -1,6 +1,6 @@
 # Interaction recipes
 
-Seven small builds seen in some form on strong sites, rewritten from scratch without libraries. Each works with a keyboard, with reduced motion and when the newer CSS is missing. The RUPA repository runs every block below in Chromium. Change the shapes, timing and copy to fit the idea. Pasting two of them unchanged into one page produces a new kind of template.
+Nine small builds seen in some form on strong sites, rewritten from scratch without libraries. Each works with a keyboard, with reduced motion and when the newer CSS is missing. The RUPA repository runs every block below in Chromium. Change the shapes, timing and copy to fit the idea. Pasting two of them unchanged into one page produces a new kind of template.
 
 Pick one as the page's memorable moment. Spend the remaining effort on type, content and states.
 
@@ -13,6 +13,8 @@ Pick one as the page's memorable moment. Spend the remaining effort on type, con
 | A list people open and leave | 5 Grow into detail |
 | One value to tune by hand | 6 Dial |
 | An object to celebrate | 7 Ring |
+| A choice that should be felt | 8 Flood |
+| A few chapters, each with its own color | 9 Plates |
 
 Scroll-driven CSS became available in all major engines in late 2026, so older browsers still need the static state. Every block starts from that state and adds movement inside `@supports`. When a project already has GSAP or Motion, use it and keep the same fallbacks.
 
@@ -31,11 +33,11 @@ The name splits around a window that opens as you scroll. On a phone the words s
   .window .stage { position: relative; height: 100svh; overflow: clip; }
   .window img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(22% 8% round 9rem); }
   .window h1 { position: absolute; inset: 6% 5%; z-index: 1; margin: 0; display: flex; flex-direction: column;
-    justify-content: space-between; font-size: clamp(3.5rem, 13vw, 13rem); line-height: .85; pointer-events: none; }
+    justify-content: space-between; font-size: min(15vw, 13rem); line-height: .85; pointer-events: none; }
   .window h1 span:last-child { align-self: end; }
   @media (min-width: 800px) {
     .window img { clip-path: inset(12% 30% round 14rem); }
-    .window h1 { inset: 0 3%; flex-direction: row; align-items: center; }
+    .window h1 { inset: 0 3%; flex-direction: row; align-items: center; font-size: min(13vw, 13rem); }
     .window h1 span:last-child { align-self: center; }
   }
   @supports (animation-timeline: view()) {
@@ -183,7 +185,7 @@ A ring you turn, which is also a slider for a keyboard or screen reader.
 ```html
 <div class="dial" role="slider" tabindex="0" aria-label="Suhu seduh" aria-valuemin="80" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92 derajat"><output>92°</output></div>
 <style>
-  .dial { --turn: 0deg; width: 14rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; touch-action: none; cursor: grab;
+  .dial { --turn: 0deg; width: min(14rem, 100%); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
     background: repeating-conic-gradient(from var(--turn), #1d1d1b 0 3deg, #e8b21c 3deg 12deg); }
   .dial output { width: 74%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #1d1d1b; color: #fff; font-size: 3rem; font-variant-numeric: tabular-nums; }
   .dial:focus-visible { outline: 3px solid #0b57d0; outline-offset: 4px; }
@@ -252,9 +254,73 @@ Words run round an object and turn with the scroll. The same words exist as norm
 
 Clipping matters: the corners of a turning square stick out and create sideways scrolling on a phone.
 
+## 8 Flood
+
+The new color spreads from the thing just touched and stops at a hard edge. It gives flat color drama without a blend. The browser holds a picture of the old page, so every letter keeps the right ink on its own side of the edge.
+
+```html
+<form class="flood">
+  <fieldset>
+    <legend>Sambal hari ini</legend>
+    <label><input type="radio" name="sambal" value="terasi" checked> Terasi</label>
+    <label><input type="radio" name="sambal" value="matah"> Matah</label>
+    <label><input type="radio" name="sambal" value="ijo"> Ijo</label>
+  </fieldset>
+</form>
+<style>
+  .flood { --field: #c8321f; --ink: #ffe9d6; box-sizing: border-box; min-height: 80svh; padding: 2rem; background: var(--field); color: var(--ink); }
+  .flood[data-world=matah], .flood:not([data-world]):has([value=matah]:checked) { --field: #f3dfc8; --ink: #5a1230; }
+  .flood[data-world=ijo], .flood:not([data-world]):has([value=ijo]:checked) { --field: #8fb93e; --ink: #16290a; }
+  .flood fieldset { margin: 0; padding: 0; border: 0; }
+  .flood legend { font-size: min(11vw, 7rem); line-height: 1; margin-bottom: 1.5rem; }
+  .flood label { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding-inline-end: 1.5rem; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: flood .65s cubic-bezier(.22, 1, .36, 1); }
+  @keyframes flood { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } }
+</style>
+<script>
+  const flood = document.querySelector('.flood'), calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const paint = () => { flood.dataset.world = flood.querySelector(':checked').value }
+  paint()
+  flood.addEventListener('change', event => {
+    const box = event.target.getBoundingClientRect(), root = document.documentElement.style
+    root.setProperty('--x', box.x + box.width / 2 + 'px')
+    root.setProperty('--y', box.y + box.height / 2 + 'px')
+    if (!document.startViewTransition || calm.matches) return paint()
+    document.startViewTransition(paint)
+  })
+</script>
+```
+
+The rules on `root` apply to every view transition on the page. When you also use recipe 5, set a class on the html element for the length of the flood and scope them to it.
+
+## 9 Plates
+
+Each chapter is one flat color that slides over the last. It is only sticky positioning, so there is no script to fail and the scroll stays natural.
+
+```html
+<section class="plates">
+  <article><h3>Pagi</h3><p>Bubur, telur setengah matang, teh tawar. Mulai 05.30.</p></article>
+  <article><h3>Siang</h3><p>Nasi campur dengan tiga lauk pilihanmu. Mulai 10.00.</p></article>
+  <article><h3>Malam</h3><p>Sate dan sup sampai arangnya habis. Mulai 18.00.</p></article>
+</section>
+<style>
+  .plates article { box-sizing: border-box; min-height: 100svh; padding: 1.5rem; display: grid; align-content: space-between; }
+  .plates h3 { margin: 0; font-size: min(22vw, 20rem); line-height: .85; }
+  .plates p { margin: 0; max-width: 24ch; font-size: 1.375rem; }
+  .plates article:nth-child(1) { background: #f6c445; color: #3f2300; }
+  .plates article:nth-child(2) { background: #e2583a; color: #2b0703; }
+  .plates article:nth-child(3) { background: #1f2b24; color: #f6d9a8; }
+  @media (min-height: 34rem) and (prefers-reduced-motion: no-preference) { .plates article { position: sticky; top: 0; } }
+</style>
+```
+
+A sticky plate taller than the screen hides its own last lines. The height condition uses rem, so it switches off on short screens and for people with large text. Keep each plate to what fits, or leave it unpinned.
+
 ## Before you ship any of them
 
 - Load the page with scripts off and with reduced motion on. The content and the action must still be there.
+- Double the text size on a phone width. Anything you drag must not select the words around it, so give the whole track `user-select: none`.
 - Scroll fast, scroll back, resize halfway, press Back twice.
 - Try it on a slow phone. If a frame drops there, make the effect smaller before making it cleverer.
 - Ask what someone would describe to a friend. If the answer is "it fades in", the moment is missing.

@@ -72,7 +72,10 @@ def project_files(root):
         for folder, inner, files in os.walk(root):
             inner[:] = [d for d in inner if d not in SKIP and d != ".git"]
             names.update((Path(folder) / f).relative_to(root) for f in files)
+    own = Path(__file__).resolve().parent  # these files hold the patterns themselves
     for path in sorted(names):
+        if (root / path).resolve().parent == own:
+            continue
         if not SKIP.intersection(path.parts) and os.path.lexists(root / path):
             yield path
 

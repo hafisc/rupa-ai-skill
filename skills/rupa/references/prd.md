@@ -8,6 +8,15 @@ Pull answers from the conversation, existing code and files before asking. Ask a
 
 Do not invent market size, user research, quotes or metrics. If a success number has no baseline, write "baseline unknown, measure in week one".
 
+## When all you have is a name
+
+Common for a shop, café or first product. Keep going, and make the gaps easy to see and easy to fill.
+
+- Address, hours, phone, prices, reviews and founding story stay visibly blank or carry a clear sample label. A believable invention can end up published.
+- Do not link to a map search, account or number that may belong to someone else.
+- Without photographs, draw the subject as described in [art direction](art.md), or carry the idea with the name, type and an interaction. Leave out picture frames that would hold nothing.
+- Keep every fact the owner must supply in one place in the code, so replacing them takes minutes. End with that list, most important first.
+
 ## Template
 
 ```markdown

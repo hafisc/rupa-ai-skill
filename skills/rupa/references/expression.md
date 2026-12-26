@@ -27,6 +27,8 @@ The first layout, font and palette that come to mind are the ones that come to m
 | Density | One thing per screen | Everything at once |
 | Energy | Still | Reacts to hand, scroll or time |
 
+A pun on the name is usually the first answer too. Three separate builds for a coffee shop called Sela, which means gap, all split the word around an opening, asked how long you can stay and painted it blue and apricot. Two of them had read this page. Write three ideas that come from different parts of the subject, such as the work, the place and the people, and say why the winner beats the other two.
+
 Do not pick extremes on every axis. One or two pushed far, the rest held steady, reads as intent.
 
 ## 3 Match loudness to the job
@@ -45,7 +47,7 @@ These come from measuring 34 live sites, see [web studies](studies.md). They are
 
 Set the real headline in three candidates and look at them. Judge the letters it actually contains, including the longest word and any diacritics.
 
-All of these are free on Google Fonts, checked December 2026. They are a starting point for looking, grouped by voice:
+All of these are free on Google Fonts, checked December 2026. They are a starting point for looking, grouped by voice. Compare candidates from at least two groups and look outside the list as well. Taking the first adjustable or condensed face every time creates a new house style:
 
 - **Loud and condensed:** Bayon, Anton, League Gothic, Big Shoulders, Sofia Sans Extra Condensed, Special Gothic Condensed One
 - **Wide and heavy:** Special Gothic Expanded One, Boldonse, Unbounded, Dela Gothic One, Climate Crisis
@@ -63,22 +65,9 @@ A workhorse such as Inter is a fair choice for a tool when weight, tracking and 
 
 ## 5 Color
 
-Take color from evidence: the product, its packaging, the place, a photograph you own, an existing sign. Name each by where it came from. "Rosela" and "seng karat" stay consistent longer than accent-2.
+Flat color, taken from the subject and from what the user asked for. No gradient unless they ask. Follow [color](color.md): choose the ground, derive the ink from it, give a second field a clear relation and keep one signal for action.
 
-Decide by area before hue. Write the split, for example 70 field, 20 ink, 8 second field, 2 signal. Then try three compositions of the same palette: pale ground, colored ground, dark ground tinted by the subject. Many brands only come alive on the second or third.
-
-Measured palettes, to show the range and not to reuse:
-
-| Site | Ground and ink | Second and third |
-|---|---|---|
-| Don't Board Me | #f3c3cb with #e33529 | #afd8fb, #f6f6ed |
-| Fine Acts | black, then #ffff50 | #ffb8f9, #b8e4ff |
-| ERA Residence | #340c24 with #f3f3ec | #b5cedb, #17233b |
-| Oryzo | #445231 and #100904 | #f6e0c6, #dc5000 |
-| Structured | #ffa7a0 with white | #5c85a8, #bcdc99 |
-| Dwell | #161605 with #f5f4ed | #aad1ee, #373710 |
-
-Check contrast on the actual pair, in every state. Pale text on pink that looks lovely at 90px fails at 16px.
+Try three compositions of the same palette: pale ground, full-strength ground, deep ground tinted by the subject. Many brands only come alive on the second or third.
 
 ## 6 Composition moves
 
@@ -103,4 +92,4 @@ Change the move between sections when the reader's task changes. Repeating one b
 
 Choose where the memorable thing happens and build it properly, see [recipes](recipes.md). Everything around it gets quieter so that it can be noticed.
 
-Before going further, take a screenshot, hide the logo and ask what kind of business this is. If the answer is "a startup", return to step 1.
+Before going further, take a screenshot, hide the logo and ask what kind of business this is and what it sells. If the answer is "a startup", return to step 1.

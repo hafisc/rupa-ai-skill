@@ -38,6 +38,16 @@ Categories follow the [OWASP Top 10:2025](https://owasp.org/Top10/2025/0x00_2025
 
 **Personal data:** collect less, set a deletion date, offer export and deletion. In Indonesia check the obligations of UU PDP (Law 27 of 2022) with someone qualified.
 
+### When there is no server
+
+An app that keeps everything on one device has no accounts to protect, but it still has risks. Cover these and mark the rest of the table as not applicable.
+
+- Text a person types or imports is never turned into HTML. Prove it with a name such as `<img src=x onerror=alert(1)>` on every screen, message and export.
+- Check a backup file before it replaces anything: size, shape, types and ranges. A bad file leaves the current data as it was.
+- Say plainly that the data lives on this device and what deletes it. Offer an export, and ask before a restore or a full delete.
+- A lock screen inside the page is only a curtain. Do not call it security.
+- Nothing in the files is secret. A key found there belongs on a server.
+
 ## 3 Mobile additions
 
 An installed app is in the hands of the person attacking it. Nothing in the bundle is secret, and the server repeats every check. Use the eight groups of [OWASP MASVS](https://mas.owasp.org/MASVS/) as the checklist.

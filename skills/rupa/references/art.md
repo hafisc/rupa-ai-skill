@@ -8,6 +8,17 @@ Start with one screenshot-sized composition at the narrowest supported width and
 - In a field guide, prioritize visible diagnostic features of a specimen. In a retailer’s lookbook, preserve enough of the silhouette to judge fit. Decide which details may be lost at each breakpoint.
 - Verify the actual asset at final scale. Reject strange anatomy, inconsistent lighting across a set, fake product details or unreadable embedded lettering. Do not use generated substitutes as proof of delivered work.
 
+## Drawn, when there is no photograph
+
+A strong word and a good color can still leave a café without coffee. If someone sells something you can touch, taste or visit, show it. An honest drawing beats an empty layout and beats a fake photograph.
+
+- Draw two to four objects, large, chosen for being specific. For a tailor, the worn chalk wedge and a pinned hem say more than a needle and thread. Find the equivalent in this subject.
+- Give the set one light direction, one line weight or none, and colors from the page palette. Shade with two or three flat steps of one hue and a clean edge between them. No blended fills.
+- Let the objects live in the layout. They stand on an edge, catch the light from an opening, get covered by a panel or change with a choice. A drawing floating beside text is clip art.
+- Build each as its own SVG with real curves, a flat highlight, a shadow side and a solid contact shadow. Circles and rounded rectangles alone look like a placeholder.
+- Look at it alone at final size. Can a stranger name it? Would the owner put it on the wall? If not, redraw, simplify to a silhouette or use another idea.
+- Facts inside a drawing are still facts. Check a mountain's shape, a uniform, a script or a tool. Say in the handover that these are illustrations and where a photograph should replace them.
+
 ## Type-led and data-led
 
 - Use the text's natural shape. Compare a narrow headline face with a wider one using real words. Evaluate the ampersand in names, the distinction between 1 and I in IDs, tabular currency alignment and localized diacritics. Check fallback fonts before shipping.

@@ -8,11 +8,12 @@ Avoid the escape route as well. Models told to avoid the first wave drift into t
 
 | Signal | Repair and test | Reason to keep |
 |---|---|---|
-| Violet to blue gradient, indigo buttons | Take color from the subject. Cover the logo and see if the palette still says something | The brand owns that color |
+| Any gradient nobody asked for, violet to blue first of all | Flat fields, see [color](color.md) | The user asked, or the brand owns it |
+| Indigo buttons, a palette that fits any company | Take color from the subject. Cover the logo and see if the palette still says something | The brand owns that color |
 | Pill badge, centered headline, one line of grey, two buttons | Put the product, the result or the search in the first view | Real release or availability notice |
 | Three equal cards with a line icon on top | Use the content's own form: schedule, comparison, sequence, picture | Three true peers people choose between |
 | Everything boxed, one radius, soft shadow | Delete border, fill and shadow. If nothing breaks, it was never a card | The item moves, opens or is selected |
-| Gradient headline text, glow, frosted panels | Look at the flat version first | A drawn effect with one job |
+| Gradient headline text, glow, blurred blobs, frosted panels | Solid ink, a hard edge, a solid plate | The user asked for that effect |
 | Invented metrics, faces, logos, reviews | Delete anything without a source. Use a clearly labelled sample | None |
 | "Build faster. Ship smarter." | Name the object and what someone does with it. Read it aloud to an imagined customer | Campaign line with proof beside it |
 | Same fade-up on every section, counting numbers | One planned moment. Otherwise show content at once | Order matters to understanding |
@@ -25,6 +26,7 @@ Avoid the escape route as well. Models told to avoid the first wave drift into t
 | Cream page near #F4F1EA, high-contrast serif, terracotta accent | Try a colored, photographic or white ground. Ask what in the subject is terracotta | It is a pottery, bakery or press, and the material shows |
 | One italic or colored word in the headline | Set the line plainly and fix its size, break or wording | It is a title, a quotation or foreign word |
 | Editorial calm on a tool or finance app | Show the working density of the tool | Reading is the task |
+| Royal blue with one warm yellow, or dusty pink with navy, whatever the subject | Name the object each color came from. If you cannot, start again | The packaging or place really has them |
 | Near-black page with one acid or neon accent | Tint the dark from the subject and give it more than one color | Used at night, or the object glows |
 | Small tracked capitals above every heading | Read headings alone. Remove labels that add nothing | Real category that people filter by |
 | Monospace for ordinary labels | Use the text face | Code, serial numbers, aligned figures |
@@ -47,7 +49,7 @@ Avoid the escape route as well. Models told to avoid the first wave drift into t
 - Phone layout is the desktop stacked. Reorder by urgency.
 - Only the full, happy state exists. Draw empty, error, long name and slow network.
 - A dashboard opens on four totals. Open on what changed or needs action.
-- The same signature appears in unrelated projects. Compare first object, type, geometry and interaction with earlier work in this folder.
+- The same signature, such as a slider that reshapes the title, appears in unrelated projects. Compare first object, type, geometry and interaction with earlier work in this folder.
 
 ## Measure it
 

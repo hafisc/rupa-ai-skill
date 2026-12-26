@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 scripts = root / "skills/rupa/scripts"
-scan = runpy.run_path(str(scripts/"responsive.py"))["inspect_widths"]
+helpers = runpy.run_path(str(scripts/"responsive.py"))
+scan, enlarge = helpers["inspect_widths"], helpers["inspect_large_text"]
 with TemporaryDirectory() as temp:
     folder = Path(temp)
     def project():
@@ -63,6 +64,20 @@ with sync_playwright() as driver:
     for result in scan(page, options=opts):
         assert not result["page"]["findings"] and not result["layout"]["issues"], result
     assert page.viewport_size == original
+    # A row that cannot wrap, the same row repaired, and text that ignores the reader's size.
+    row = '<!doctype html><html lang="id"><style>body{margin:0}nav{display:flex;%s}a{font-size:%s;white-space:nowrap}i{position:absolute;width:4px;height:1px;overflow:hidden;white-space:nowrap}</style><i>PRIVATE words that only a screen reader should ever announce to people</i><nav><a>PRIVATE menu one</a><a>PRIVATE menu two</a></nav></html>'
+    for css, size, wide, grew in (("", "1rem", True, 1), ("flex-wrap:wrap", "1rem", False, 1), ("", "16px", False, 0)):
+        page.set_content(row % (css, size))
+        before = page.content()
+        result = enlarge(page)
+        assert (result["overflow"] > 0, bool(result["past"]), result["grew"]) == (wide, wide, grew), result
+        assert page.content() == before and page.viewport_size == original and "PRIVATE" not in str(result)
+    page.set_content('<!doctype html><html lang="id"><p>Short</p><aside style="overflow:hidden"><b style="display:block;width:900px;height:9px"></b></aside><section><div style="width:15rem;height:9px"></div></section></html>')
+    result = enlarge(page)
+    assert result["overflow"] and [page.locator(s).evaluate("n => n.localName") for s in result["past"]] == ["div"], result
+    page.set_content('<!doctype html><html lang="id"><h2 style="font-size:4rem">Pertanggungjawaban</h2></html>')
+    result = enlarge(page)
+    assert result["overflow"] and [page.locator(s).evaluate("n => n.localName") for s in result["past"]] == ["h2"], result
     for name in ("rsvp", "program"):
         page.goto((root / "examples" / (name+".html")).as_uri())
         for result in scan(page,[320,360,390,768,921,1050,1366,1440,1920]):
