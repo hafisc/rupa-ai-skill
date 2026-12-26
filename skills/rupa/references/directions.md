@@ -50,12 +50,32 @@ So let something outside your own taste make the first proposal. Run `python3 sc
 
 | Spread | How |
 |---|---|
-| One field for the whole page | Sections part by space and scale, not by color |
+| One field for the whole page | Sections part by space and scale, not by color. A held picture may sit on a second step of it |
 | Plain ground, color only in the things shown | The objects are the palette |
 | Deep ground throughout | Tinted by the subject |
 | One break | Two fields, changed exactly once, where the subject changes |
 | Picture edge to edge | Type on a solid plate or a calm area |
 | Colored type on a quiet ground | Large letters carry the color |
+
+### Ground family
+
+A color, brand or mood the user named always wins over this row. Otherwise find one true thing in this business that has the drawn color and take the exact shade from it. If nothing true has it, use the family of the next draw. See [color](color.md).
+
+| Ground | Often true of |
+|---|---|
+| White, with the color only in what is shown | Products or photographs that carry the page |
+| Pale and cool: sky, ice, mint | Water, enamel, clean rooms, copy paper |
+| Pale pink or lilac | Cloth, sweets, soap, evening light |
+| Full yellow | Signs, tape, raincoats, ripe fruit |
+| Fresh green or lime | Leaves, sports floors, plastic baskets |
+| Deep green | Blackboards, old shutters, card tables |
+| Full blue | Workwear, tarpaulin, ink, enamel signs |
+| Deep blue or petrol | Night, indigo cloth, uniforms |
+| Full red | Lacquer, stamps, seals, toolboxes |
+| Wine or plum | Syrup, leather, velvet, old book cloth |
+| Near black with a tint | Rubber, iron, stages, night work |
+| Cool grey | Concrete, steel, workshop floors |
+| Clay, orange or brown | The assistant's own habit. Keep it only when the exact thing can be named |
 
 ### Main gesture
 

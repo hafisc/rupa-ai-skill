@@ -48,11 +48,12 @@ This one has no famous name yet. Sites that assistants built for unrelated subje
 | A shelf of drawn objects, each with a name and a joke | Show one thing properly, or put each beside the fact it proves | A real catalog |
 | A board of facts with half the lines empty | Say what is known in one sentence and keep the owner's missing facts in the handover | The page is an internal draft |
 | A form written as a letter that ends in WhatsApp | A phone link and one line telling people what to mention | The answers save real back and forth |
+| A warm orange field with near-black brown ink and a pale blue-green accent, whatever the subject | Take the ground family from the draw and find the thing in this business that has it | The user or the brand named it |
 | Everything loops gently and nothing answers the scroll | Stop the loops and let the page change once because someone moved | A calm reading page |
 
 Colored bands are not on this list. Eight of the same 21 sites stack four or more. The fault is repeating one block inside them.
 
-When three of these appear together, change the page form with the draw in [directions](directions.md). New colors will not help.
+When three of these appear together, change the page form with the draw in [directions](directions.md). New colors will not help a repeated skeleton, and a new skeleton does not excuse repeated colors.
 
 ## Copy
 

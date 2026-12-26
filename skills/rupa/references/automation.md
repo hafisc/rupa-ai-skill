@@ -41,11 +41,11 @@ Set expressive only for campaign, brand, portfolio and event pages, where small 
 
 A signal is a question. Strong products trip one or two: a clay accent may be the brand, mono may be the right voice for code. Several together on a new design usually mean nobody chose. Answer each with a reason from the subject or change it. Never edit a page only to silence the script.
 
-Two signals watch for the assistant's own habits: `one-heading-spot`, when more than three quarters of the large lines start in the same place, and `early-picker`, when an expressive page opens with a row of choices.
+Three signals watch for the assistant's own habits: `habit-orange`, when an expressive page stands on full orange with near-black brown text and nobody asked for it, `one-heading-spot`, when more than three quarters of the large lines start in the same place, and `early-picker`, when an expressive page opens with a row of choices.
 
 ## Drawing directions
 
-`python3 scripts/draw_directions.py "request and name"` prints three unlike page directions from the tables in [directions](directions.md). It reads only that file, uses no network and gives the same three for the same words.
+`python3 scripts/draw_directions.py "request and name"` prints three unlike page directions, each with a ground family, from the tables in [directions](directions.md). It reads only that file, uses no network and gives the same three for the same words. A word that appears twice counts once.
 
 ## Security scan
 

@@ -8,8 +8,9 @@ import sys
 script = Path(__file__).resolve().parents[1] / "skills/rupa/scripts/draw_directions.py"
 kit = runpy.run_path(str(script))
 draw, options, titles = kit["draw"], kit["options"](), kit["TABLES"]
-assert [len(options[t]) for t in titles] == [14, 10, 6, 8], {t: len(options[t]) for t in titles}
+assert [len(options[t]) for t in titles] == [14, 10, 6, 13, 8], {t: len(options[t]) for t in titles}
 assert draw("Kedai kopi, Sela!") == draw("kedai  KOPI sela")
+assert draw("bikin web kedai kopi Sela") == draw("bikin web kedai kopi Sela, Sela")
 seen = {t: Counter() for t in titles}
 firsts = Counter()
 for number in range(600):

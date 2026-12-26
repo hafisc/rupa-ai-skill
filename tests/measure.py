@@ -83,6 +83,11 @@ with sync_playwright() as driver:
     assert "early-picker" in measure(quiz.replace("@@", "300"), {"expressive": True})[1]
     assert "early-picker" not in measure(quiz.replace("@@", "300"))[1]
     assert "early-picker" not in measure(quiz.replace("@@", "2400"), {"expressive": True})[1]
+    # The assistant's own warm pair. Another ground, another ink or a tool page stays quiet.
+    warm = HEAD + "body{background:@@;color:##}</style><h1>PRIVATE</h1><p>PRIVATE words</p>"
+    for ground, ink, options, found in (("#ff8a3d", "#3f1300", True, True), ("#e9683a", "#2b0a04", True, True), ("#e9683a", "#2b0a04", False, False),
+                                        ("#ffd94d", "#3f2a00", True, False), ("#ff8a3d", "#0b2a5b", True, False), ("#fff1e4", "#2b0a04", True, False)):
+        assert ("habit-orange" in measure(warm.replace("@@", ground).replace("##", ink), {"expressive": options})[1]) == found, (ground, ink)
     # Contrast is only judged on a known solid ground.
     faint = HEAD + "div{padding:9px;@@}p{color:#999}</style><div><p>PRIVATE</p></div>"
     assert "weak-contrast" in measure(faint.replace("@@", "background:#fff"))[1]

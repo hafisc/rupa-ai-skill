@@ -6,6 +6,7 @@ RUPA now runs a whole project from one sentence: PRD, design, plan, build, secur
 - Color: a guide that starts from what the user asked for, builds each combination from the subject and stays flat. Gradients appear only on request. The measuring script now reports blends nobody asked for, default violet buttons and weak text contrast, and studies cover the flat color of 17 more live brand sites.
 - Illustration: careful drawings are allowed when there is no photograph, so a coffee shop shows its coffee.
 - Structure: a script draws three unlike page directions for every project, because pages built with this guide for a coffee shop and a swimming school shared one skeleton. A third list of template habits names it, two new signals catch it, and 21 live sites show other ways to build and scroll a page.
+- Color habit: the draw also proposes a ground family, because two unrelated sites both came out orange with dark brown text. A color the user names always wins. A new signal, `habit-orange`, reports the pair.
 - Interaction: eleven dependency-free recipes, each checked with a keyboard, reduced motion, scripts off and at 360px. Flood, Plates, Spoken line and Held object are made for flat color. Motion guidance gained moves and speeds read from live sites.
 - Reading: a short list per kind of job, so a one-page site no longer sends the assistant through the whole library. Apps without a server get one short note and their own security checks.
 - Mobile: product type, platform conventions, hard states, surfaces outside the app and order of testing.

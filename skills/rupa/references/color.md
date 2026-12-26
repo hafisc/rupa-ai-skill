@@ -6,7 +6,7 @@ Color is flat by default. A gradient appears only when the user asks for one or 
 
 - **A named color, hex or brand.** Use it exactly and give it the largest or most visible job. If text cannot be read on it, change the ink and keep the color.
 - **A mood.** "Ceria", "mewah", "kalem" and "islami" are not palettes. Write the mood as three objects from this subject, then take colors from those objects.
-- **Nothing.** Take color from evidence: the product, its wrapper, an ingredient, a tool, a uniform, a sign, the building, the paper it is written on.
+- **Nothing.** Take color from evidence: the product, its wrapper, an ingredient, a tool, a uniform, a sign, the building, the paper it is written on. Wood, clay, rubber, tea, skin and rust are all warm, so this step alone keeps ending in orange and brown. Write down at least two things that are not warm before choosing.
 
 Then name the color everyone would reach for. It is not forbidden, but it needs a reason beyond the trade itself.
 
@@ -21,6 +21,9 @@ Then name the color everyone would reach for. It is not forbidden, but it needs 
 | Nature | Leaf green | Soil, seed, rust, sea, one named plant |
 | Software, AI | Violet to blue, black with one neon | The thing the software handles |
 | Wedding | Sage, blush, gold | The cloth the couple will wear |
+| Repair, workshop | Orange or yellow with black | The floor, chalk marks, the tool roll, an enamel sign |
+
+One first reach comes back whatever the subject: a full warm orange field, near-black brown ink and a pale blue-green accent. A swimming school and a bicycle workshop built with this guide both came out that way. On 19 live brand sites measured on screen, full orange was the main color of none. `scripts/draw_directions.py` therefore proposes a ground family with every direction, see [directions](directions.md). It is a counterweight to habit and never overrules a color the user named.
 
 ## 2 Build the combination
 
@@ -63,8 +66,8 @@ These all count as gradients: linear, radial and conic blends, mesh and aurora b
 2. Turn it grey. Text, fields and the main action must still separate.
 3. Check each text and ground pair, including hover, selected, disabled, error and dark theme. Ordinary text needs 4.5:1, large text 3:1.
 4. Never let hue alone carry meaning. Add a word, shape or position.
-5. Compare with earlier work in this folder. A new project needs a different ground and a different pair.
-6. Run scripts/measure-design.js, see [automation](automation.md). Answer `unasked-gradient`, `violet-controls` and `weak-contrast` before going on. It cannot see inside image files, so search your own SVG files for "Gradient" too.
+5. Compare with earlier work in this folder and with the habit above. A new project needs a different ground and a different pair. An empty folder proves nothing, so ask whether this ground would suit three other trades equally well.
+6. Run scripts/measure-design.js, see [automation](automation.md). Answer `unasked-gradient`, `violet-controls`, `habit-orange` and `weak-contrast` before going on. It cannot see inside image files, so search your own SVG files for "Gradient" too.
 
 Record each color as name, value, source, job and share. "Rosela, from the syrup, second field, 20%" stays consistent longer than accent-2. If the source column is empty, the color was a habit.
 

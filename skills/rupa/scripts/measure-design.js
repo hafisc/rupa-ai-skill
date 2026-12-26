@@ -234,6 +234,9 @@
     [...document.querySelectorAll('input[type=radio]')].filter((n, i, all) => all.filter(o => o.name === n.name).length > 2))
     .filter(n => n.getClientRects().length && n.getBoundingClientRect().top + scrollY < vh * 2)
   if (options.expressive && early.length) flag('early-picker', early.length)
+  const body = inks.size ? hsl(top(inks, 1)[0].value.match(/\w\w/g).map(x => parseInt(x, 16))) : null
+  if (options.expressive && tone.h > 10 && tone.h < 42 && tone.s > 0.6 && tone.l > 0.4 && tone.l < 0.75 &&
+      body && body.l < 0.2 && body.chroma > 0.03 && body.h < 45) flag('habit-orange', canvasColor)
   // Small type beside a large picture or drawn lettering is a composition, not a lack of nerve.
   const pictured = seen.some(n => {
     if (!n.matches('svg,img,canvas,video')) return false

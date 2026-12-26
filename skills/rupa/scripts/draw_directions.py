@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import sys
 
-TABLES = ("Page form", "What is largest in the first view", "Color spread", "Main gesture")
+TABLES = ("Page form", "What is largest in the first view", "Color spread", "Ground family", "Main gesture")
 
 
 def options():
@@ -18,7 +18,8 @@ def options():
 
 
 def draw(words, count=3):
-    seed = " ".join(re.findall(r"\w+", words.casefold()))
+    # Repeated words count once, so adding a name the sentence already holds changes nothing.
+    seed = " ".join(dict.fromkeys(re.findall(r"\w+", words.casefold())))
     if not seed:
         raise ValueError("Give the request or the project name")
     # Sorting by hash gives the same draw on every system and Python version.

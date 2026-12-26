@@ -38,6 +38,13 @@ After that change the maintainer's assistant built the swimming site a second ti
 
 The first person to open that page had reduced motion on and asked what the site was. The child floated above the board, three screens held only text, and the first screen named the trade in small print only. The checks had counted animations with reduced motion on but nobody had looked at the picture, and the guide's own question about what the business is had been skipped. The page was repaired. The guide now asks for a composed still version and for a first screen that names the business in readable words.
 
+Then one independent agent received the packaged skill and a request for a new subject, a bicycle workshop in Solo, with no hint of style. The scoring rules were written before the result existed. It used about 213,000 tokens and 14 minutes.
+
+- **The skeleton did not return.** No giant name, no row of choices, no shelf of drawings, no half-empty board and no message form. The agent ran the draw and built a page of bicycle noises, set as large words at the rhythm in which they occur, beside a drawn bicycle that shows where each noise comes from.
+- **Checks were clean.** No gradient, no layout finding, no overflow from 320 to 1440 pixels or at 200% text, no invented address or price, a complete still version and a first screen that names the trade. HTML placed in the contact settings did not run.
+- **The color did return.** Full orange with near-black brown ink and a pale blue-green accent was also the palette of the second swimming site. On 19 live brand sites measured on screen, full orange was the main color of none. The draw now proposes a ground family, the color guide names this habit and a new signal reports it. No independent build has tested that change yet.
+- **Limits.** This is one build. The agent could see an index of the maintainer's preferences, which mention flat color and unlike designs. The page also shares one trait with the second swimming site, words on one side and a drawing that follows on the other.
+
 ## Reproducible paired study
 
 Run `python tests/benchmark.py 1` once per study, choosing an unused integer for a new assignment order. The command creates separate operator and reviewer JSON files under dist/benchmark. Keep the operator file and seed private until scoring. Existing study directories are protected from overwrites.
