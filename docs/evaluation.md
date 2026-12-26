@@ -36,6 +36,8 @@ What it changed in 0.4.0:
 
 After that change the maintainer's assistant built the swimming site a second time from the same sentence. The draw led to a page of children's questions in one flat orange, where scrolling is the jump from the board into the water. It shares no section with the first version. This was not an independent test: the builder knew the first page and what was being tested. It also exposed two faults the inspector had missed, a letter tail over the next line and a hidden button that showed, and both are now detected.
 
+The first person to open that page had reduced motion on and asked what the site was. The child floated above the board, three screens held only text, and the first screen named the trade in small print only. The checks had counted animations with reduced motion on but nobody had looked at the picture, and the guide's own question about what the business is had been skipped. The page was repaired. The guide now asks for a composed still version and for a first screen that names the business in readable words.
+
 ## Reproducible paired study
 
 Run `python tests/benchmark.py 1` once per study, choosing an unused integer for a new assignment order. The command creates separate operator and reviewer JSON files under dist/benchmark. Keep the operator file and seed private until scoring. Existing study directories are protected from overwrites.

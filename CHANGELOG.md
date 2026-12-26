@@ -11,6 +11,7 @@ RUPA now runs a whole project from one sentence: PRD, design, plan, build, secur
 - Mobile: product type, platform conventions, hard states, surfaces outside the app and order of testing.
 - Security: threat table tied to PRD permissions, controls and proofs by OWASP Top 10:2025, mobile additions and a local scanner that never prints matched values.
 - Motion graphics: a method and a small film kit for promo videos, taken from the HaloTamu film. Every frame is a function of time, and sound follows the same cue list.
+- Still version: a page with reduced motion is composed as its own page and looked at, not only checked for zero animations. The first screen must say what the business is.
 - Layout inspector: reports a main heading hidden under a fixed or sticky bar, large letters that land on other words and hidden elements that still show.
 - Large text: a new check doubles the text on a phone width and reports what leaves the screen or refuses to grow. The Window, Dial and Plates recipes were repaired with it.
 - Installation: one command for Claude Code through a plugin marketplace file, and `npx skills add` for other assistants. Added a security policy.

@@ -32,6 +32,8 @@ The helper covers the current document's light DOM. Inspect canvas content, CSS 
 - **Both ends of every control.** Drag each slider, dial and size setting to its lowest and highest value. Text that grows or leans usually breaks at the end nobody tried.
 - **Color that drifted.** Search the code for `gradient(` and `Gradient`. Remove every blend the user did not ask for, including fades and skeletons.
 - **The largest value at the largest text.** Put the longest name and the biggest realistic amount on the smallest phone at 200% text. Totals, the top menu and long words in headings are usually clipped there first.
+- **The first screen to a stranger.** Cover everything below it. Can someone who never saw the brief say what this is, for whom and where?
+- **The still version.** Turn on reduced motion and look at every screen on a phone and a desktop. Counting zero animations proves nothing: objects may float beside their support and whole screens may be empty.
 - **Things that travel.** Stop the scroll at twenty or more points on a phone and a desktop. Nothing that moves may cover a word someone is reading. Cross sides only in the gap between two texts.
 - **Marks drawn over words.** A strike, stamp or progress line must not cover text someone still needs. Strike only what is finished, and test it with a wrapped line.
 - **The result while choosing.** On a phone, check that the total, count or answer stays visible while the person is still picking.

@@ -90,6 +90,8 @@ Change the move between sections when the reader's task changes. Repeating one b
 
 ## 7 The one moment
 
+Whatever the idea, the first screen says in readable words what this is, for whom and where. A question, a joke or a drawing can lead, but a stranger who sees only that screen must be able to name the business. Tiny text in a corner does not count.
+
 Choose where the memorable thing happens and build it properly, see [recipes](recipes.md). It does not have to be something to click. On most strong sites it is what the page does while someone scrolls. Everything around it gets quieter so that it can be noticed.
 
 Before going further, take a screenshot, hide the logo and ask what kind of business this is and what it sells. If the answer is "a startup", return to step 1.
