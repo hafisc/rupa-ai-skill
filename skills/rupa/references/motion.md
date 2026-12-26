@@ -1,5 +1,7 @@
 # Motion and interactive experience
 
+For tested page interactions see [recipes](recipes.md). For a film that ends as a video file see [motion graphic](motion-graphic.md).
+
 Start by naming what the movement explains. If removing it improves understanding, remove it. Define trigger, changed property, interruption, completion, reduced-motion alternative and input equivalent before adding dependencies.
 
 | Need | Smallest likely tool | Failure and fallback |

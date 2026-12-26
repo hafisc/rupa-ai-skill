@@ -19,6 +19,12 @@ Use a short working record for each relevant source:
 - One principle to use, one detail to leave behind and one check for the new design.
 - Any uncertainty. A search title proves only that a result exists. A screenshot demonstrates composition. A tested flow supports interaction claims.
 
+## Look at the live site, then measure it
+
+A thumbnail hides the loader, the scroll and the phone version. Where the site permits normal browsing, open it at desktop and phone width, wait past the loader, scroll once and take your own private screenshots. If a site blocks automated visits, leave it and choose another.
+
+Then run scripts/measure-design.js on the page, described in [automation](automation.md). It returns the largest type as a share of the width, families, line height, ground color, spacing, repeated rows and motion. Numbers correct memory: people recall a site as "big type" when it is 5% wide, or 14%. Compare the same numbers on your own build. Record the measurement and the principle. Leave the site's code, text, images and exact palette alone.
+
 Extract a new solution. Do not reproduce a whole design, copy a brand, use watermarked previews or treat browsing as redistribution permission. Never include account screenshots or customer identifiers in public queries. If search is unavailable or declined, use supplied evidence and local studies. Do not stall the task or invent citations.
 
 ## Search by unresolved question

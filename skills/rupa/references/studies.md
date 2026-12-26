@@ -1,20 +1,49 @@
-# Interaction field studies
+# Web studies, measured
 
-Use these as starting points for research. Observations come from the linked product pages and published case studies. Adaptations and checks are proposals. No third-party art is bundled.
+Opened in December 2026 at 1440×900 and measured with scripts/measure-design.js. "Largest type" is the biggest live text found on the page as a share of viewport width, which may sit below the first view. Sites change, so open a reference again before relying on it. These show how far apart good work sits. Take the reasoning. Leave the look, the copy and the assets with their owners.
 
-| Reference and observed pattern | Transfer to another brief | Constraint to test |
-|---|---|---|
-| [Bruno Simon](https://www.bruno-simon.com/) explores work by driving | A landscape architect could let visitors walk a plan or open a project index | Search and keyboard access survive without 3D |
-| [Rijksmuseum](https://www.rijksmuseum.nl/en/about-collection-online) compares art at close range | Textile shop with aligned weave crops at the same scale | Keep zoom and selection when switching samples |
-| [The Pudding](https://pudding.cool/2018/06/music-map/) filters a music map by song | Regional food atlas with linked ingredient list | Show a useful list while map data loads or fails |
-| [Linear](https://linear.app/changelog/2024-03-20-new-linear-ui) adjusts navigation density | Dispatch desk with compact routes and a quieter side rail | Urgent rows stay distinguishable without color |
-| [VanMoof launch](https://assets.awwwards.com/awards/gallery/2020/10/resn-vanmoof.pdf#page=11) combines detail views and model switching | Camera comparison with one fixed angle and linked specs | Price and purchase remain reachable without media |
-| [Flighty](https://developer.apple.com/design/awards/2023/) draws on airport conventions | Train transfer screen ordered by departure, platform and walk time | Show last update when offline |
-| [Crouton](https://developer.apple.com/design/awards/2024/) organizes cooking around steps | Repair instructions with parts inline and a resumable checklist | Resume after locking the phone |
-| [Bears Gratitude](https://developer.apple.com/design/awards/2024/) uses warm characters around journaling | A commissioned seasonal illustration at the end of a diary entry | Writing opens immediately and private text stays private |
-| [Procreate Dreams](https://developer.apple.com/design/awards/2024/) pairs tools with direct manipulation | A mobile page editor with drag handles and position controls | Offer a tap alternative, undo and a readable preview |
-| [Google Lookout](https://design.google/library/google-lookout-design-accessibility) designs around low vision | Inventory scanner with spoken or visible item confirmation | Work with audio disabled and text enlarged |
-| [Gentler Streak](https://developer.apple.com/design/awards/2024/) shows personal progress over time | Language practice calendar with a quiet return path after a break | No punitive empty streak or fabricated progress |
-| [Rooms](https://developer.apple.com/design/awards/2024/) uses a playful pixel world for building scenes | A workshop planner with a tactile parts shelf | Include a searchable parts list and clear placement feedback |
+## Expressive: the visit is part of the product
 
-Compare a pair with conflicting needs. A volunteer dispatcher needs Linear-like scanning speed, while a visitor to an exhibition may enjoy discovery. Do not attach an aesthetic permanently to an industry.
+| Site | What it does | Measured | What transfers |
+|---|---|---|---|
+| [Don't Board Me](https://dontboardme.com/) dog walking | A yellow ball asks to be bounced before the site opens | Bayon caps at 20vw, #f3c3cb pink, #e33529 red | One gesture taken from the job itself says more than a tagline. Keep a plain way in |
+| [Lando Norris](https://landonorris.com/) athlete | Portraits seen through a slanted track-shaped window, signature drawn across the scroll | Brier + Mona Sans, #282c20, #d2ff00 | A shape owned by the subject becomes the image mask everywhere |
+| [Casa Momo](https://www.casamomo.at/) apartments | The two words of the name sit left and right of a rounded window that grows on scroll | #0e1201 green-black, #fff0ca | Split a short name around the picture instead of stacking headline over image |
+| [Agrumea](https://www.agrumeafarm.it/en) preserves | Jars tumble over a faceted fruit disc with text running round its rim | #fdf3eb, #762530, #e94e1b, serif display | Product orbiting one big flat shape. The colors come from the jars |
+| [Fine Acts](https://fineacts.co/) nonprofit studio | The name fills the width at the floor of the screen, letters knocked off the baseline. Sections flip from black to yellow to pink | GT Walsheim at 20vw, #ffff50, #ffb8f9 | Type as architecture. Whole sections take a color, no cards |
+| [Oryzo](https://oryzo.ai/) a cork coaster | Deadpan launch-page theatre for a coaster, one 3D object and copy at each side | Largest type 28vw, #445231, #100904, #dc5000 | Object centered, two short statements flanking it. Tone is the idea |
+| [ERA Residence](https://www.era-residence.com/) property | Tall condensed Didone wordmark crossed by a script, over a flat blue sky | #340c24, #b5cedb, three families | Extreme contrast between two display voices, then very little else |
+| [Delta Cafés](https://deltacafes.com/en) coffee | Archive photos scattered at different scales on coffee brown, condensed caps | Trade Gothic 7.6vw, line height 0.94, #2b1b14, #cf1d10 | Dark ground tinted by the product, never neutral black |
+| [Maná](https://en.manayerbamate.com/) drink | Each flavor repaints the whole screen and its illustrated plants | #acd084, #ffd372, #88c1f8 | A variant switch that changes the world, not a swatch |
+| [Shopify Editions](https://www.shopify.com/editions/winter2026) release notes | A Renaissance theme carries 60 screens of updates, with a numbered index pinned at the left | Neue Montreal 13vw, #f7f7ee, #292919 | A long list survives on one strong theme and a permanent index |
+| [Dwell](https://dwell.au/) housing | A watercolor house is drawn while a huge light serif counts up | 20vw, #161605, #aad1ee | If there must be a wait, let it tell the story |
+| [Getty Tracing Art](https://www.getty.edu/tracingart/) archive | Hundreds of works form a drifting cloud you travel through | Bardford + Graphik, white | The size of the collection is the first image |
+
+## Product and reference: speed is the character
+
+| Site | What it does | Measured | What transfers |
+|---|---|---|---|
+| [McMaster-Carr](https://www.mcmaster.com/) parts | Whole catalog visible at once as small grey product drawings beside a text rail | 11–13px, zero cards, zero decoration | Density respects an expert. Pictures do the sorting |
+| [GOV.UK](https://www.gov.uk/) services | A solid blue field with one sentence and search, then ruled lists | GDS Transport 64px, radius 0 | One color field, one job, plain links |
+| [Are.na](https://www.are.na/) collecting tool | The homepage is a short letter with a lettered list | 19px largest, white, one navy button | Confidence can mean refusing to shout |
+| [Linear](https://linear.app/) issue tracker | The interface itself is the picture, set on near-black | Inter Variable 510 at 72px, #08090a | A common font works when weight, tracking and product detail are exact |
+| [Stripe](https://stripe.com/) payments | A ribbon of color crosses behind left-aligned text that changes ink as it overlaps | Söhne 300 at 56px, radius 6 | Gradient as one drawn object, never as wallpaper |
+| [Gumroad](https://gumroad.com/) creator shop | Flat ink outlines, pink coins, comic panels | ABC Favorit, #f4f4f0, #ff90e8, #ffc900 | An illustration system can carry a plain layout |
+| [Teenage Engineering](https://teenage.engineering/) instruments | In December the homepage was an advent calendar of white embossed tiles | te-20 light, 26px largest, #d3d4d7 | A grid earns its place when every cell is a different object |
+| [The Pudding](https://pudding.cool/) data essays | Each story gets its own flat color plate behind a small screenshot | Gooper condensed + Atlas, white | Color belongs to the content. The frame stays quiet |
+| [Poolsuite](https://poolsuite.net/) radio | A 1990s desktop with real windows, a dock and a working player | Pixel faces, #f6d5d5, #afe2e5 | A borrowed interface works if every part of it functions |
+| [Not Boring](https://www.notboring.software/) apps | Icons as objects on a grey shelf, short blunt sentences | Founders Grotesk + JetBrains Mono, #ffb200 | Mono reads as serial numbers here because the products are numbered |
+| [Sejauh Mata Memandang](https://sejauh.com/) Indonesian textiles | A person wearing the cloth against a worn wall, then a ruled product grid with rupiah prices | Montserrat, radius 0, 72 images | Local photography carries identity that a font cannot |
+
+## Read across the set
+
+- 21 expressive sites: largest type had a median of 11vw, line height 1.0, tracking −0.02em. 13 product sites: 4.4vw. Both are right for their job. Four percent on a campaign page looks timid. Eleven percent in a tool wastes the screen.
+- Only 3 of 21 expressive sites used pure white. Dark ones were tinted by the subject: olive, aubergine, coffee. 10 of 13 product sites used plain white.
+- 13 of the 21 still showed an intro or loader 4.5 seconds after the document was ready, on a desktop with several pages loading together. Borrow the craft and drop the wait. Show the headline and the way in immediately and let the scene arrive behind them.
+- Good sites also trip the detector in [patterns](patterns.md). Linear trips five signals and Stripe three. They answer for it with product detail. A page without that detail cannot.
+
+## Earlier studies
+
+From published case studies, not measured again: [Bruno Simon](https://www.bruno-simon.com/) drives a car through a portfolio, so provide an index as well. [Rijksmuseum](https://www.rijksmuseum.nl/en/about-collection-online) compares art at close range, useful for fabric at matched scale. The Pudding's [music map](https://pudding.cool/2018/06/music-map/) needs a list while the map loads. [VanMoof's launch](https://assets.awwwards.com/awards/gallery/2020/10/resn-vanmoof.pdf#page=11) links one fixed angle to its specs.
+
+To study a new site, follow [research](research.md) and run the measuring script on it.

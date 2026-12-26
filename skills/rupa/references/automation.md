@@ -18,11 +18,32 @@ reports = scan(page, widths=(360, 768, 1280),
 
 Use publicPage only for intended public indexed content. Supply actual project root variables and an optional byteBudget in bytes only if agreed. Omit irrelevant options. The wrapper resizes and restores the viewport in finally. The application may change state or make requests on resize. Prefer offline fixtures or isolated staging. Use prepare(page, width) to wait for known app state or reset a fixture where needed. For other hosts evaluate the reviewed inspect-page.js function with the same options and inspect-layout.js without arguments if allowed.
 
-- Layout checks report overflow, target size, duplicate identifiers, image and naming issues. Read review.md for details.
+- Layout checks report overflow, target size, duplicate identifiers, covered headings, image and naming issues. Read review.md for details.
 - Page checks report language, headings, landmark and ARIA reference hints, asset availability and dimensions, same-document fragments, viewport and optional SEO and token checks. Index is zero-based in each selector group or supplied token list. Check the referenced element manually.
 - Asset dimensions may be reserved by CSS. Hash routers and named anchors can generate fragment warnings. No external link crawling occurs. Validate link destinations separately where permitted.
 - Performance reports resource entries visible to the browser. Cached and cross-origin transfers may appear as zero. The count excludes document transfer, and repeated scans can share historical entries. Use a fresh navigation for each budget comparison. Review actual performance traces and [field metrics](https://web.dev/articles/vitals) separately. Do not claim a Core Web Vitals pass.
 - Root-token checks test nonempty computed custom properties. Verify component overrides, actual colors and contrast separately. A clean scan does not imply accessibility, security or originality.
+
+## Design measurement
+
+measure-design.js reads the rendered page and returns type, color, shape, layout, media and motion as JSON, plus `signals` that often appear together in template output. It changes nothing and returns no page copy.
+
+```python
+probe = (scripts / "measure-design.js").read_text(encoding="utf8")
+result = page.evaluate(probe, {"expressive": True})
+```
+
+Set expressive only for campaign, brand, portfolio and event pages, where small type is a weakness. Run it on a reference and on your own page after fonts and loaders finish.
+
+A signal is a question. Strong products trip one or two: a clay accent may be the brand, mono may be the right voice for code. Several together on a new design usually mean nobody chose. Answer each with a reason from the subject or change it. Never edit a page only to silence the script.
+
+## Security scan
+
+Run `python3 scripts/scan_security.py PROJECT` on a trusted checkout. It reads tracked files, new files git does not ignore, or the whole folder when there is no git. It reports rule, severity, file, line and what to check, and never prints a matched value. Add `--fail-on high` in CI. It finds known dangerous patterns such as committed keys, string-built SQL, disabled TLS checks and unsafe HTML. It cannot see a missing permission check, so the denied-access tests in [security](security.md) still decide.
+
+## Film rendering
+
+render-motion.mjs and motion_sound.py serve [motion graphic](motion-graphic.md) only. They need Playwright, ffmpeg, numpy and scipy in the user's own project. Do not install these for an interface task.
 
 ## Project structure
 

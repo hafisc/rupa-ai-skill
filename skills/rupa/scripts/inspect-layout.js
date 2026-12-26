@@ -45,6 +45,19 @@
       flag(node, 'clipped-control')
     }
   }
+  // Before scrolling, a fixed or sticky bar must not sit on the main heading.
+  const barred = el => {
+    for (; el; el = el.parentElement) if (/fixed|sticky/.test(getComputedStyle(el).position)) return true
+    return false
+  }
+  for (const node of scrollY ? [] : document.querySelectorAll('h1')) {
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    if (Array.from(range.getClientRects()).some(r => [0.1, 0.5, 0.9].some(x => [0.3, 0.7].some(y => {
+      const hit = document.elementFromPoint(r.left + r.width * x, r.top + r.height * y)
+      return hit && !node.contains(hit) && !hit.contains(node) && barred(hit)
+    })))) flag(node, 'covered-heading')
+  }
   const root = document.documentElement
   return { width: root.clientWidth, overflow: Math.max(0, root.scrollWidth - root.clientWidth), issues }
 }

@@ -30,12 +30,17 @@ with sync_playwright() as driver:
     }
     for item in result["issues"]:
         assert page.locator(item["selector"]).count() == 1
-    print("6 issue categories, overflow, selectors, privacy and DOM checks OK")
+    print("6 basic issue categories, overflow, selectors, privacy and DOM checks OK")
     page.set_content("""<!doctype html>
         <label style="display:block;height:44px"><input type="checkbox">Delivery</label>
         <button style="height:44px;width:100px" aria-label="Save"></button>
         <button hidden></button>""")
     assert page.evaluate(inspect) == {"width": 360, "overflow": 0, "issues": []}
+    bar = '<!doctype html><style>body{margin:0}h1{margin:0;padding-top:%dpx;font:80px/1 sans-serif}nav{position:fixed;inset:auto 0 0;height:90px;background:#000}</style><h1>Title</h1><nav></nav>'
+    page.set_content(bar % 710)
+    assert [i["code"] for i in page.evaluate(inspect)["issues"]] == ["covered-heading"]
+    page.set_content(bar % 600)
+    assert not page.evaluate(inspect)["issues"]
     for name in ("rsvp", "program"):
         for width in (360, 768, 1440):
             page.set_viewport_size({"width": width, "height": 850})

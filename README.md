@@ -1,61 +1,67 @@
 ![RUPA](docs/rupa.png)
 
-# RUPA · v0.3.0
+# RUPA · v0.4.0
 
-**Design with intent. Build with precision.**
+**Type one sentence. Get a designed, working and checked product.**
 
-A portable design and engineering skill for websites, web apps and mobile interfaces. RUPA starts with the task someone needs to finish. It helps an assistant research real products, choose an original composition, source assets and verify the result.
+RUPA is a portable skill for AI assistants that build websites, web apps and mobile apps. It writes the PRD, finds a visual idea that belongs to your subject, builds it, closes common security gaps and tests the result.
 
-[Bahasa Indonesia](README.id.md) · [Download the skill](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.3.0.zip) · [Read the instructions](skills/rupa/SKILL.md) · [12 design studies](skills/rupa/references/studies.md)
+[Bahasa Indonesia](README.id.md) · [Download the skill](https://github.com/hafisc/rupa-ai-skill/raw/main/packages/rupa-0.4.0.zip) · [Read the instructions](skills/rupa/SKILL.md)
 
-## How RUPA chooses a design
+## Use it
 
-RUPA has no preset visual theme. The user's goal, brand, actual content and device guide each decision.
+> Build a cashier app for a small food stall.
 
-- [Research](skills/rupa/references/research.md) separates visual inspiration from observed behavior and reusable assets.
-- [Direction](skills/rupa/references/directions.md) compares layouts that change what people see and do first.
-- [Art direction](skills/rupa/references/art.md) covers image crops, type and data hierarchy.
-- [Interaction](skills/rupa/references/interaction.md) covers input, feedback, recovery and reduced motion.
-- [Visual review](skills/rupa/references/review.md) combines manual inspection with an optional local browser check.
+That is enough. RUPA asks at most once, up to five short questions, and only when an answer changes cost, scope or stored data. Add details if you have them:
 
-## What changed in 0.3
+> Redesign our mobile ticket page for a commuter with one hand free. Keep the API. Show where to go when the connection drops.
 
-RUPA now separates visual review from engineering checks. It can maintain a project's [design system](skills/rupa/references/system.md), document [decisions](skills/rupa/references/memory.md) and choose [motion](skills/rupa/references/motion.md) with a reduced-motion alternative.
+> Review the checkout at 390px. Rank the three biggest obstacles and leave the code unchanged.
 
-[Stack guidance](skills/rupa/references/stacks.md) · [Optional checks](skills/rupa/references/automation.md) · [Compatibility](docs/compatibility.md) · [Checksum](packages/rupa-0.3.0.zip.sha256)
+> Make a 20-second vertical promo video for our booking app.
+
+## What happens
+
+| Stage | You get |
+|---|---|
+| [Define](skills/rupa/references/prd.md) | A short PRD with acceptance checks, permissions and failure cases |
+| [Design](skills/rupa/references/expression.md) | One idea from your subject's own world, shown on a real screen |
+| Plan | Architecture and slices that each work on their own |
+| Build | Working code with its loading, empty, error and offline states |
+| [Secure](skills/rupa/references/security.md) | A threat table with a test for every control, plus a local scan |
+| Verify | Results at real widths, with keyboard and reduced motion |
+| Release | Notes and a way back |
+
+[The flow](skills/rupa/references/flow.md) scales down. A landing page gets a ten-line PRD. A small fix skips it.
+
+## Why the results differ
+
+RUPA has no house style. It reasons from [live websites measured](skills/rupa/references/studies.md) at desktop and phone width and from [19 mobile apps](skills/rupa/references/studies-mobile.md), then checks the design against [habits that give away template work](skills/rupa/references/patterns.md). It includes seven tested [interaction recipes](skills/rupa/references/recipes.md), [mobile](skills/rupa/references/mobile.md) guidance for iOS and Android and a [method for motion graphics](skills/rupa/references/motion-graphic.md).
 
 ## Install
 
-Review [the skill folder](skills/rupa) before installing. No runtime dependencies. The package contains instructions, reference notes, optional local helpers, metadata and the license. Browsing, asset generation and testing require tools supplied by the host.
+Review [the skill folder](skills/rupa) first. Nothing runs on installation. Browsing, image generation and testing use whatever your assistant already has.
 
-- **Codex** — enter the following request in Codex.
+- **Codex**: enter this request.
 
 ```text
 $skill-installer install https://github.com/hafisc/rupa-ai-skill/tree/main/skills/rupa
 ```
 
-- **Claude Code** — copy the extracted rupa folder to .claude/skills/rupa in your project. Open a session there and use /rupa with a brief.
-- **Claude** — upload the linked skill ZIP through the custom skill or plugin upload option. Choose the small package above instead of the full repository archive.
-- **ChatGPT** — where available, open Plugins → Skills → Add and upload the skill using the file formats accepted by your workspace. If Skills is unavailable, attach SKILL.md and the relevant references to a conversation and ask the assistant to apply them. This is session context only.
+- **Claude Code**: copy the extracted rupa folder to .claude/skills/rupa in your project, or ~/.claude/skills/rupa for every project.
+- **Claude**: upload the ZIP above where custom skills are managed.
+- **ChatGPT**: where available, open Plugins → Skills → Add. Otherwise attach SKILL.md and the relevant references to a conversation.
 
-See the official guides for [Codex](https://github.com/openai/skills), [Claude Code](https://code.claude.com/docs/en/skills), [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). Availability varies. Host installations have not been independently verified for this version.
+Official guides: [Codex](https://github.com/openai/skills), [Claude Code](https://code.claude.com/docs/en/skills), [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
 
-## Try it
+## Limits
 
-> Use RUPA to redesign our mobile ticket page for a commuter who has one hand free. Keep the existing API. Show where to go next when the connection drops.
-
-> Use RUPA to review the checkout at 390px. Rank the three biggest obstacles, explain what you observed and leave the code unchanged.
-
-## How it works
-
-[Creative direction](skills/rupa/references/creative.md) → [composition](skills/rupa/references/design.md) → [mobile](skills/rupa/references/mobile.md) → [assets](skills/rupa/references/assets.md) → [engineering](skills/rupa/references/engineering.md) → [security](skills/rupa/references/security.md) → [QA](skills/rupa/references/quality.md) → [critique](skills/rupa/references/critique.md).
-
-The assistant reads what applies to the brief. It should report skipped checks. Security guidance cannot guarantee a vulnerability-free product.
+No skill can guarantee a product without vulnerabilities, so RUPA reports what it tested and what it did not. Installation on each host, results on real phones and a comparison between models have not been independently verified for this version. See [compatibility](docs/compatibility.md).
 
 ## Development
 
-Run `python3 tests/package.py` with Python 3.10+ to rebuild and check the ZIP. For UI tests install Playwright in a virtual environment, run `python -m playwright install chromium`, then run the [local checks](CONTRIBUTING.md). Set CHROMIUM_PATH for an existing browser.
+Run `python3 tests/package.py` with Python 3.10+ to rebuild and check the ZIP, then the [other checks](CONTRIBUTING.md).
 
-[Evaluation plan](docs/evaluation.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
+[Evaluation plan](docs/evaluation.md) · [Changes](CHANGELOG.md) · [Checksum](packages/rupa-0.4.0.zip.sha256) · [MIT](LICENSE)
 
-The RUPA wordmark was generated for this project. External studies are linked for reference. Their images and trademarks remain with their respective owners.
+The RUPA wordmark was generated for this project. External studies are linked for reference. Their images and trademarks belong to their owners.

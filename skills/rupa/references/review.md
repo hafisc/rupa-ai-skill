@@ -19,9 +19,17 @@ The helper is a read-only snapshot. It returns viewport width, horizontal overfl
 - **name-review** — verify the computed accessible name in the accessibility tree. The helper looks for common naming cues only.
 - **small-target** — inspect touch spacing and associated label size. The 24px heuristic is a review trigger, not a compliance determination.
 - **clipped-control** — check whether truncation hides the action. Inspect longer labels and zoom.
+- **covered-heading** — a sticky or fixed bar sits on the main heading before any scrolling. Reserve the bar's height at that width.
 - **duplicate-id** — check label and control associations, including hidden duplicates.
 
 The helper covers the current document's light DOM. Inspect canvas content, CSS imagery, embedded frames, shadow roots, actual contrast and visual overlap separately. Zero findings do not establish accessibility or design quality.
+
+## Look where defects hide
+
+- **First view with bars.** Sticky headers, bottom actions and browser chrome take space on a phone that a desktop view never shows.
+- **Both ends of every control.** Drag each slider, dial and size setting to its lowest and highest value. Text that grows or leans usually breaks at the end nobody tried.
+- **The result while choosing.** On a phone, check that the total, count or answer stays visible while the person is still picking.
+- **Words against state.** Read the message, the button and the picture together after each action. They must describe the same outcome.
 
 ## Repair loop
 

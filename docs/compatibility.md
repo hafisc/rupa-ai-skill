@@ -8,6 +8,7 @@ The installable unit is the rupa folder. It has no automatic network access or i
 | Codex | Use the repository skill directory with the skill installer | Directory and metadata checked locally. Clean-host installation pending |
 | Claude | Upload the skill ZIP when custom skills are enabled | Archive structure checked. Host acceptance pending |
 | Claude Code | Copy the rupa directory under .claude/skills | Portable paths checked. Clean-session invocation pending |
+| Film kit | Node with Playwright, ffmpeg, Python with numpy and scipy, installed by the user in their own project | Rendered on Windows with Chrome. macOS and Linux pending |
 | Native mobile | Use the selected coding host with the platform toolchain | Browser widths do not verify device behavior |
 
 For a clean-host test, install once, start a new session, invoke by name and try an indirect design request. Confirm a review-only task leaves files unchanged. Run a small targeted fix, an offline brief and an unrelated task. Confirm references resolve and optional script restrictions are respected. Record date, product version, feature access and observed behavior. Never infer host acceptance from local archive checks.

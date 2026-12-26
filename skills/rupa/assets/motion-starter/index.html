@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Motion test pattern</title>
+<!-- Test pattern for the renderer. Replace the stage, the look and scene.js with the project's own idea. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #d9d9d9; color: #111; font: 700 120px/1.05 sans-serif; }
+  #stage > * { position: absolute; }
+  #title { left: 80px; top: 300px; width: 920px; }
+  #piece { background: #111; }
+</style>
+<div id="stage"><div id="piece"></div><div id="title"></div></div>
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+</html>

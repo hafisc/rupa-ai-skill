@@ -1,0 +1,260 @@
+# Interaction recipes
+
+Seven small builds seen in some form on strong sites, rewritten from scratch without libraries. Each works with a keyboard, with reduced motion and when the newer CSS is missing. The RUPA repository runs every block below in Chromium. Change the shapes, timing and copy to fit the idea. Pasting two of them unchanged into one page produces a new kind of template.
+
+Pick one as the page's memorable moment. Spend the remaining effort on type, content and states.
+
+| Need | Recipe |
+|---|---|
+| A name and one great picture | 1 Window |
+| A strong word and no picture | 2 Floor type |
+| Variants that feel different | 3 Repaint |
+| A process that has an order | 4 Pinned steps |
+| A list people open and leave | 5 Grow into detail |
+| One value to tune by hand | 6 Dial |
+| An object to celebrate | 7 Ring |
+
+Scroll-driven CSS became available in all major engines in late 2026, so older browsers still need the static state. Every block starts from that state and adds movement inside `@supports`. When a project already has GSAP or Motion, use it and keep the same fallbacks.
+
+## 1 Window
+
+The name splits around a window that opens as you scroll. On a phone the words sit above and below it.
+
+```html
+<section class="window">
+  <div class="stage">
+    <h1><span>Rumah</span> <span>Senja</span></h1>
+    <img src="photo.jpg" alt="Teras kayu menghadap sawah saat matahari turun" width="1600" height="1000">
+  </div>
+</section>
+<style>
+  .window .stage { position: relative; height: 100svh; overflow: clip; }
+  .window img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(22% 8% round 9rem); }
+  .window h1 { position: absolute; inset: 6% 5%; z-index: 1; margin: 0; display: flex; flex-direction: column;
+    justify-content: space-between; font-size: clamp(3.5rem, 13vw, 13rem); line-height: .85; pointer-events: none; }
+  .window h1 span:last-child { align-self: end; }
+  @media (min-width: 800px) {
+    .window img { clip-path: inset(12% 30% round 14rem); }
+    .window h1 { inset: 0 3%; flex-direction: row; align-items: center; }
+    .window h1 span:last-child { align-self: center; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .window { height: 200svh; view-timeline: --window; }
+      .window .stage { position: sticky; top: 0; }
+      .window img { animation: widen linear both; animation-timeline: --window; animation-range: contain 0% contain 90%; }
+      @keyframes widen { to { clip-path: inset(0 0 round 0rem); } }
+    }
+  }
+</style>
+```
+
+Check the words against the opened picture, because they end up on top of it. Choose a photo with calm sides or fade the words as it opens.
+
+## 2 Floor type
+
+One word fills the exact width and stands on the bottom edge. Measuring beats guessing a vw value, since every word and font has its own width.
+
+```html
+<header class="floor"><p>Bengkel keramik, Kasongan</p><h1 data-fit>Tanah liat</h1></header>
+<style>
+  .floor { box-sizing: border-box; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem; overflow: clip; }
+  .floor h1 { margin: 0; font-size: 14vw; line-height: .8; white-space: nowrap; width: max-content; }
+</style>
+<script>
+  for (const el of document.querySelectorAll('[data-fit]')) {
+    const fit = () => {
+      const box = getComputedStyle(el.parentElement)
+      const room = el.parentElement.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight)
+      const size = parseFloat(getComputedStyle(el).fontSize)
+      el.style.fontSize = size * room / el.getBoundingClientRect().width + 'px'
+    }
+    document.fonts.ready.then(fit)
+    new ResizeObserver(fit).observe(el.parentElement)
+  }
+</script>
+```
+
+Keep it to one short word or name. A translated or user-written title needs wrapping text instead.
+
+## 3 Repaint
+
+Choosing a variant changes the whole room. Real radio buttons give keyboard support and state for free.
+
+```html
+<form class="flavors">
+  <fieldset>
+    <legend>Rasa</legend>
+    <label><input type="radio" name="flavor" value="pandan" checked> Pandan</label>
+    <label><input type="radio" name="flavor" value="jahe"> Jahe merah</label>
+    <label><input type="radio" name="flavor" value="rosela"> Rosela</label>
+  </fieldset>
+</form>
+<style>
+  @property --field { syntax: '<color>'; inherits: true; initial-value: #c9dd9a; }
+  @property --ink { syntax: '<color>'; inherits: true; initial-value: #17330f; }
+  body { background: var(--field); color: var(--ink); }
+  body:has([value=jahe]:checked) { --field: #7a1f12; --ink: #ffe3c2; }
+  body:has([value=rosela]:checked) { --field: #f2a7bd; --ink: #4a0a22; }
+  .flavors label { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding-inline: 1rem; }
+  @media (prefers-reduced-motion: no-preference) { body { transition: --field .5s, --ink .5s; } }
+</style>
+```
+
+Check text contrast in every world, including halfway through the change. Swap the product image and price along with the color.
+
+## 4 Pinned steps
+
+A picture stays while the steps pass. The text is ordinary content in reading order, so nothing is lost without the effect.
+
+```html
+<section class="steps">
+  <figure><div class="kiln" role="img" aria-label="Suhu tungku naik sesuai langkah"></div></figure>
+  <ol>
+    <li><h3>Biskuit, 900°C</h3><p>Tanah menjadi keras tetapi masih menyerap air.</p></li>
+    <li><h3>Glasir</h3><p>Lapisan kaca disapukan setelah badan dingin.</p></li>
+    <li><h3>Bakar kedua, 1.240°C</h3><p>Glasir meleleh lalu mengunci permukaan.</p></li>
+  </ol>
+</section>
+<style>
+  .steps { display: grid; gap: 2rem; }
+  .steps figure { margin: 0; position: sticky; top: 0; height: 40svh; }
+  .steps ol { margin: 0; padding: 0; list-style: none; }
+  .steps li { min-height: 60svh; padding: 1.5rem; }
+  .kiln { height: 100%; background: #6b2b12; }
+  @media (min-width: 800px) { .steps { grid-template-columns: 1fr 1fr; } .steps figure { height: 100svh; } .steps li { min-height: 100svh; display: grid; align-content: center; } }
+  @supports (animation-timeline: view()) {
+    .steps { view-timeline: --steps; }
+    .kiln { animation: heat linear both; animation-timeline: --steps; animation-range: contain 0% contain 100%; }
+    @keyframes heat { from { background: #33302e; } 50% { background: #b5380f; } to { background: #ffb347; } }
+  }
+</style>
+```
+
+A color change tied to scroll is safe for reduced motion. If your version moves or zooms, put it behind the same media query as recipe 1.
+
+## 5 Grow into detail
+
+The picture you tapped becomes the picture on the next screen, and Back returns to the same row.
+
+```html
+<ul class="list">
+  <li><button data-open="1"><img src="photo.jpg" alt="" width="160" height="120"> Mangkuk kobalt</button></li>
+  <li><button data-open="2"><img src="photo.jpg" alt="" width="160" height="120"> Piring abu</button></li>
+</ul>
+<article class="detail" hidden><button data-back>Kembali</button><img src="photo.jpg" alt="" width="800" height="600"><h2 tabindex="-1"></h2></article>
+<style>.detail img { width: 100%; height: auto; } ::view-transition-group(piece) { animation-duration: .32s; }</style>
+<script>
+  const list = document.querySelector('.list'), detail = document.querySelector('.detail')
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const swap = change => document.startViewTransition && !calm.matches
+    ? document.startViewTransition(change).updateCallbackDone : Promise.resolve(change())
+  let source = null
+  const show = async id => {
+    const from = source, next = id && list.querySelector(`[data-open="${id}"]`)
+    const thumb = (next || from)?.querySelector('img')
+    if (next && thumb) thumb.style.viewTransitionName = 'piece'
+    if (!next) detail.querySelector('img').style.viewTransitionName = 'piece'
+    await swap(() => {
+      if (thumb) thumb.style.viewTransitionName = next ? '' : 'piece'
+      detail.querySelector('img').style.viewTransitionName = next ? 'piece' : ''
+      if (next) detail.querySelector('h2').textContent = next.textContent.trim()
+      list.hidden = Boolean(next); detail.hidden = !next
+    })
+    source = next || null
+    if (next) detail.querySelector('h2').focus()
+    else if (from) { from.focus(); setTimeout(() => { thumb.style.viewTransitionName = '' }, 400) }
+  }
+  list.addEventListener('click', e => {
+    const item = e.target.closest('[data-open]')
+    if (item) { history.pushState({id: item.dataset.open}, ''); show(item.dataset.open) }
+  })
+  detail.querySelector('[data-back]').addEventListener('click', () => history.back())
+  addEventListener('popstate', e => show(e.state?.id))
+</script>
+```
+
+In a framework, use its router and give each item a real URL. The two rules that matter: only one element holds the name at a time, and focus follows the content.
+
+## 6 Dial
+
+A ring you turn, which is also a slider for a keyboard or screen reader.
+
+```html
+<div class="dial" role="slider" tabindex="0" aria-label="Suhu seduh" aria-valuemin="80" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92 derajat"><output>92°</output></div>
+<style>
+  .dial { --turn: 0deg; width: 14rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; touch-action: none; cursor: grab;
+    background: repeating-conic-gradient(from var(--turn), #1d1d1b 0 3deg, #e8b21c 3deg 12deg); }
+  .dial output { width: 74%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #1d1d1b; color: #fff; font-size: 3rem; font-variant-numeric: tabular-nums; }
+  .dial:focus-visible { outline: 3px solid #0b57d0; outline-offset: 4px; }
+</style>
+<script>
+  const dial = document.querySelector('.dial'), min = 80, max = 100, perStep = 12
+  let value = 92, last = null, carry = 0
+  const set = n => {
+    value = Math.min(max, Math.max(min, n))
+    dial.setAttribute('aria-valuenow', value)
+    dial.setAttribute('aria-valuetext', value + ' derajat')
+    dial.querySelector('output').textContent = value + '°'
+    dial.style.setProperty('--turn', (value - min) * perStep + 'deg')
+  }
+  const angle = e => { const b = dial.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI }
+  dial.addEventListener('pointerdown', e => { dial.setPointerCapture(e.pointerId); last = angle(e); carry = 0 })
+  dial.addEventListener('pointermove', e => {
+    if (last === null) return
+    const now = angle(e); let d = now - last
+    if (d > 180) d -= 360; if (d < -180) d += 360
+    carry += d; last = now
+    const steps = Math.trunc(carry / perStep)
+    if (steps) { carry -= steps * perStep; set(value + steps) }
+  })
+  for (const type of ['pointerup', 'pointercancel']) dial.addEventListener(type, () => { last = null })
+  dial.addEventListener('keydown', e => {
+    const move = {ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5}[e.key]
+    if (move) set(value + move)
+    else if (e.key === 'Home') set(min)
+    else if (e.key === 'End') set(max)
+    else return
+    e.preventDefault()
+  })
+  set(value)
+</script>
+```
+
+On a phone, turning a ring near the screen edge fights the back gesture. Keep it central and offer plus and minus buttons for precise values.
+
+## 7 Ring
+
+Words run round an object and turn with the scroll. The same words exist as normal text for people and search engines.
+
+```html
+<figure class="ring">
+  <svg viewBox="0 0 400 400" aria-hidden="true">
+    <defs><path id="rim" d="M200 200m-160 0a160 160 0 1 1 320 0a160 160 0 1 1 -320 0"/></defs>
+    <text textLength="990"><textPath href="#rim">dipetik pagi, dimasak siang, ditutup rapat sebelum malam, </textPath></text>
+  </svg>
+  <img src="photo.jpg" alt="Selai nanas dalam toples kaca" width="600" height="600">
+  <figcaption>Dipetik pagi, dimasak siang, ditutup rapat sebelum malam.</figcaption>
+</figure>
+<style>
+  .ring { position: relative; width: min(90vw, 34rem); margin: auto; overflow: clip; }
+  .ring svg { display: block; width: 100%; font-size: 28px; }
+  .ring img { position: absolute; left: 22%; top: 22%; width: 56%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ring { view-timeline: --ring; }
+      .ring svg { animation: turn linear both; animation-timeline: --ring; }
+      @keyframes turn { from { rotate: -40deg; } to { rotate: 40deg; } }
+    }
+  }
+</style>
+```
+
+Clipping matters: the corners of a turning square stick out and create sideways scrolling on a phone.
+
+## Before you ship any of them
+
+- Load the page with scripts off and with reduced motion on. The content and the action must still be there.
+- Scroll fast, scroll back, resize halfway, press Back twice.
+- Try it on a slow phone. If a frame drops there, make the effect smaller before making it cleverer.
+- Ask what someone would describe to a friend. If the answer is "it fades in", the moment is missing.

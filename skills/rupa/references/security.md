@@ -1,28 +1,64 @@
-# Defensive review by data flow
+# Security from the first requirement
 
-Map each sensitive record to the actor, permitted action and trust boundary. Use current official framework guidance and [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) for applicable controls. Review only in authorized environments with synthetic data.
+Most breaches in small products are ordinary: a missing owner check, a key in the repository, an old dependency, an error page that talks too much. This module closes those deliberately. It cannot prove that nothing is left. Report what was tested, what was not and what remains.
 
-| Boundary | Implementation and evidence |
-|---|---|
-| Accounts | Use established auth and password libraries. Rotate sessions at login, expire them on logout and apply appropriate secure cookie flags and CSRF protections. Check logged-out access. |
-| Records | Enforce owner, tenant and role checks server-side on reads and writes. In isolated tests verify a second fixture account cannot see or change the first account's data. |
-| Inputs | Validate shape, size, allowed fields and domain constraints. Bind query parameters and escape output for its context. Prefer plain text and vetted sanitizers for rich content. |
-| Media | Limit bytes, dimensions and allowed file formats. Verify contents, assign server names and isolate storage. Require permission for private downloads. |
-| Requests | Limit resource use and retries. Restrict outbound destinations, cross-origin access and redirects. Tune CSP and other headers to actual resources. |
-| Payments | Verify provider signatures with supported libraries and reconcile order, currency and amount server-side. Deduplicate events and test replay using sandbox fixtures. |
-| Secrets | Keep secrets in protected server configuration. Redact logs, errors and screenshots. Exclude private responses from shared caches. Minimize personal data and retention. |
-| Supply chain | Review new dependency provenance, lockfile changes and install scripts. Run the supported dependency audit when available. Record unresolved advisories and impact. |
+Work only on the user's own project in a local or authorized test environment with invented data. Payments use sandbox mode. Active attacks on live systems are outside this skill.
 
-Report concrete evidence, impact, fix and residual risk. Block production recommendations on unresolved critical issues. Never certify zero vulnerabilities from a checklist.
+## 1 Model it before building
 
-## Release checks for changed flows
+Take the people and permissions table from the [PRD](prd.md). For each sensitive action write one line in docs/SECURITY.md:
 
-Use a local or authorized staging environment with synthetic fixtures. Begin with the actor, action, resource and conditions. Deny by default and check authorization on each request. See [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
+| Action | Who may | What could go wrong | Control | Proof |
+|---|---|---|---|---|
+| Cancel a booking | Its owner, studio admin | Member changes the id and cancels someone else's | Owner check in the query | Test: member B gets 404 and the row is unchanged |
 
-- For a private edit, test an authorized fixture, logged-out state and a different tenant using normal application tests. Verify rejected changes leave storage unchanged. Ensure serialized responses and cached pages exclude unrelated data.
-- For financial or inventory changes, test a repeated approved event and simultaneous requests against sandbox fixtures. Require one durable state transition and a reconciliation path.
-- For uploads, test valid media, oversized fixtures and unsupported formats. Verify private objects remain inaccessible after logout. Apply storage limits and cleanup for partial failure.
-- For dependency changes, review the lockfile diff, provenance, license and supported advisory report. Record affected versions, exposure and mitigation. Do not run untrusted install hooks blindly.
-- For delivery, check debug configuration, cookie and cache settings, recovery and backup ownership. Review logs for sensitive output without copying secrets into the report.
+Ask four questions of every feature. What if the person lies about who they are? What if they change the id, price or role in the request? What if they send it twice, or a thousand times? What if the provider is down or its message is forged?
 
-For each unresolved issue record affected flow, impact, evidence, repair and retest. Escalate confirmed secret exposure for rotation through the owner's process. Do not run offensive probes, live payments or unauthorized external actions.
+## 2 Build the control with the feature
+
+Categories follow the [OWASP Top 10:2025](https://owasp.org/Top10/2025/0x00_2025-Introduction/). Use the framework's own mechanism before writing one.
+
+| Risk | Do this | Prove it |
+|---|---|---|
+| Access control | Deny by default. Check owner, tenant and role on the server for every read and write, scoped inside the query. Hidden buttons are not a control | A second account and a logged-out request both fail, for pages, API, files and exports |
+| Requests sent for you | Allow-list outbound hosts, block private addresses, limit redirects | A link to an internal address is refused |
+| Configuration | Debug off, default accounts gone, storage private, directory listing off. Send CSP, HSTS, nosniff, frame-ancestors and Referrer-Policy. Narrow CORS to known origins | Read the response headers of the production build |
+| Supply chain | Commit the lockfile, install from it, few dependencies, pinned CI actions, review install scripts | The package manager's audit, run and read |
+| Secrets and encryption | Secrets in server configuration only. TLS everywhere. Passwords through the framework's Argon2id or bcrypt hasher. Never invent encryption | Search the built client bundle and git history for keys |
+| Injection | Bound parameters, output escaping by context, a vetted sanitizer for rich text, no shell strings from input | Quotes, tags and template syntax come back as plain text |
+| Design | Limit attempts, amounts and quantities. Recompute price and stock on the server inside a transaction | Two buyers and one seat give one booking |
+| Sign-in | A maintained library, same answer for unknown email and wrong password, limited attempts, new session on login, single-use reset links, Secure HttpOnly SameSite cookies, MFA for admins | Old session is dead after logout and password change |
+| Integrity | Verify signatures on payment callbacks and updates. Match amount, currency and order. Handle each event once | Forged and repeated callbacks change nothing |
+| Logs and alerts | Record sign-in failures, denied access and money events without passwords, tokens or full personal data | Trigger one and find it |
+| Errors | Fail closed. A timeout during a permission or payment check means no. Show a reference number, keep detail on the server | Break the provider and look at the screen and the data |
+
+**Uploads:** allow-list types by content, limit size and dimensions, generate the file name, store outside the public folder, serve downloads through a permission check. Treat SVG as code.
+
+**AI features:** treat model output and fetched pages as untrusted input. Give the model the user's permissions and no more. Confirm before it sends, pays or deletes. Limit cost per person.
+
+**Personal data:** collect less, set a deletion date, offer export and deletion. In Indonesia check the obligations of UU PDP (Law 27 of 2022) with someone qualified.
+
+## 3 Mobile additions
+
+An installed app is in the hands of the person attacking it. Nothing in the bundle is secret, and the server repeats every check. Use the eight groups of [OWASP MASVS](https://mas.owasp.org/MASVS/) as the checklist.
+
+- Tokens go in Keychain or Keystore-backed storage, never plain preferences or AsyncStorage. Keep them short-lived and revocable.
+- Exclude sensitive screens from app switcher previews, notifications, backups and logs.
+- Validate every deep link and incoming intent like a public URL. A link must not perform an action without confirmation.
+- Export no component that does not need it. Restrict WebViews to known content, with no native bridge for remote pages.
+- Biometrics unlock a stored key. A yes or no result alone can be faked.
+- Release builds have debugging off, HTTPS only and minimal permissions, asked at the moment of use.
+
+## 4 Scan and test
+
+Run `python3 scripts/scan_security.py PROJECT` from the skill folder. It reads tracked files and new files git does not ignore, and reports rule, file and line, never the matched value. It finds common patterns only: committed keys, disabled checks, raw HTML, assembled SQL, open CORS, tokens in web storage, debug settings. A finding is a place to look. A clean report means those patterns are absent, nothing more.
+
+Then run what the stack provides: dependency audit, framework deploy check, linter security rules. Add the "Prove it" column as normal automated tests, so a later change cannot quietly remove a control.
+
+If a real secret was committed, removing the line is not enough because history keeps it. Tell the owner to rotate it, then clean up.
+
+## 5 Gate and report
+
+Release is blocked by any of these: a cross-account read or write, a secret in the repository or client, an exploitable injection, an unauthenticated admin or payment path, a known critical vulnerability that is reachable.
+
+Report in this shape: what was tested and how, findings with impact and fix, retest result, what was not tested, and what remains with an owner. For products holding money, health or children's data, recommend an independent test before launch. Never write "aman 100%" or "no vulnerabilities".

@@ -1,0 +1,135 @@
+"""Run every HTML block in recipes.md: behavior, keyboard, reduced motion, no-script and phone width."""
+import os
+from pathlib import Path
+import re
+
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+text = (root / "skills/rupa/references/recipes.md").read_text(encoding="utf8")
+blocks = {title: code for title, code in
+          re.findall(r"## \d (\w[^\n]*)\n.*?```html\n(.*?)```", text, re.S)}
+assert list(blocks) == ["Window", "Floor type", "Repaint", "Pinned steps", "Grow into detail", "Dial", "Ring"]
+PHOTO = """<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#486"/></svg>"""
+HOST = "http://recipe.test/"
+
+
+def shell(code):
+    return ('<!doctype html><html lang="id"><meta name="viewport" content="width=device-width">'
+            '<title>t</title><style>body{margin:0}</style><body>' + code + '<div style="height:120vh"></div></body></html>')
+
+
+with sync_playwright() as driver:
+    launch = {"executable_path": os.environ["CHROMIUM_PATH"]} if os.getenv("CHROMIUM_PATH") else {}
+    browser = driver.chromium.launch(**launch)
+
+    def open_page(name, **options):
+        page = browser.new_context(**{"viewport": {"width": 1280, "height": 800}, **options}).new_page()
+        page.problems = []
+        page.on("pageerror", lambda e: page.problems.append(str(e)))
+        page.route("**/*", lambda r: r.fulfill(body=PHOTO, content_type="image/svg+xml")
+                   if r.request.url.endswith("photo.jpg") else r.fulfill(body=shell(blocks[name]), content_type="text/html"))
+        page.goto(HOST)
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(120)
+        return page
+
+    def done(page):
+        assert not page.problems, page.problems
+        page.context.close()
+
+    def style(page, selector, prop):
+        return page.eval_on_selector(selector, f"n => getComputedStyle(n)['{prop}']")
+
+    def scroll(page, y):
+        page.evaluate(f"scrollTo(0, {y})")
+        page.wait_for_timeout(150)
+
+    # Nothing overflows sideways on a phone, and the content survives without scripts or motion.
+    for name in blocks:
+        for options in ({"viewport": {"width": 360, "height": 740}}, {"reduced_motion": "reduce"}, {"java_script_enabled": False}):
+            page = open_page(name, **options)
+            assert page.locator("h1,h2,h3,legend,[role=slider],figcaption,li").first.is_visible(), (name, options)
+            if "viewport" in options:
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+            done(page)
+
+    page = open_page("Window")
+    closed = style(page, ".window img", "clipPath")
+    scroll(page, 760)
+    assert style(page, ".window img", "clipPath") != closed
+    done(page)
+    page = open_page("Window", reduced_motion="reduce")
+    before = style(page, ".window img", "clipPath")
+    scroll(page, 300)
+    assert style(page, ".window img", "clipPath") == before
+    done(page)
+
+    for width in (360, 1280, 1920):
+        page = open_page("Floor type", viewport={"width": width, "height": 800})
+        gap = page.evaluate("(() => { const h = document.querySelector('h1').getBoundingClientRect();"
+                            "return [h.left, innerWidth - h.right, innerHeight - h.bottom] })()")
+        assert all(abs(g - 20) < 3 for g in gap[:2]) and gap[2] >= 0, (width, gap)
+        done(page)
+
+    page = open_page("Repaint")
+    field = style(page, "body", "backgroundColor")
+    page.get_by_label("Pandan").focus()
+    page.keyboard.press("ArrowDown")
+    page.wait_for_timeout(700)
+    assert page.get_by_label("Jahe merah").is_checked() and style(page, "body", "backgroundColor") != field
+    done(page)
+
+    page = open_page("Pinned steps")
+    cold = style(page, ".kiln", "backgroundColor")
+    scroll(page, 1500)
+    assert style(page, ".kiln", "backgroundColor") != cold
+    assert abs(page.locator(".steps figure").bounding_box()["y"]) < 2
+    done(page)
+
+    for motion in ("no-preference", "reduce"):
+        page = open_page("Grow into detail", reduced_motion=motion)
+        for item in ("Piring abu", "Mangkuk kobalt"):
+            page.get_by_role("button", name=item).press("Enter")
+            page.wait_for_timeout(500)
+            assert page.locator("h2").inner_text() == item
+            assert page.evaluate("document.activeElement.tagName") == "H2" and page.locator(".list").is_hidden()
+            page.get_by_role("button", name="Kembali").click()
+            page.wait_for_timeout(900)
+            assert page.locator(".detail").is_hidden()
+            assert page.evaluate("document.activeElement.textContent.trim()") == item
+            assert page.evaluate("[...document.images].every(i => !i.style.viewTransitionName)")
+        page.go_forward()
+        page.wait_for_timeout(500)
+        assert page.locator("h2").inner_text() == "Mangkuk kobalt"
+        done(page)
+
+    page = open_page("Dial")
+    dial = page.get_by_role("slider")
+    read = lambda: int(dial.get_attribute("aria-valuenow"))
+    dial.press("ArrowUp")
+    assert read() == 93
+    dial.press("End")
+    dial.press("ArrowRight")
+    assert read() == 100
+    dial.press("Home")
+    assert read() == 80
+    box = dial.bounding_box()
+    cx, cy, r = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2, box["width"] * .45
+    page.mouse.move(cx + r, cy)
+    page.mouse.down()
+    page.mouse.move(cx + r * .7, cy + r * .7, steps=6)
+    page.mouse.move(cx, cy + r, steps=6)
+    page.mouse.up()
+    assert 86 <= read() <= 88, read()
+    page.mouse.move(cx - r, cy)
+    assert read() <= 88
+    done(page)
+
+    page = open_page("Ring")
+    start = style(page, ".ring svg", "rotate")
+    scroll(page, 400)
+    assert style(page, ".ring svg", "rotate") != start
+    done(page)
+    browser.close()
+print("7 recipes: behavior, keyboard, reduced motion, no-script and 360px checks passed")
