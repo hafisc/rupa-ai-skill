@@ -15,6 +15,8 @@ Set the longest real heading, a paragraph, a price, a validation error and an id
 
 Start reading copy around 45–75 characters per line and adjust by script and device. Check descenders with actual line spacing. Tighten display tracking only when letter pairs stay distinct. Inspect awkward pairs in large brand text and align optically at curved edges. Use tabular figures in changing numeric columns. At 200% zoom keep actions and help reachable. Avoid line breaks tuned to a single viewport.
 
+Set reading text, labels and controls in `rem`, because text in `px` ignores the size a person chose in their browser. Size display type by its longest word against the screen, such as `min(12vw, 6rem)`. A `rem` minimum inside `clamp()` doubles with the text and pushes a long word off a phone. Let menus and button rows wrap. Use `minmax(0, 1fr)` for columns that hold text, let card grids drop a column by themselves with `repeat(auto-fit, minmax(min(100%, 9rem), 1fr))`, and stack table rows once they stop fitting.
+
 ## Color and structure
 
 For the palette itself follow [color](color.md). Keep fields flat. In a tool, establish the plain surfaces and foregrounds first, then add one field and one signal from the brand or subject. Compare a warm and cool neutral against the actual art. Reserve a consistent action role and independent semantic states. Vary lightness to separate layers. Use shape, text or position to reinforce color cues.

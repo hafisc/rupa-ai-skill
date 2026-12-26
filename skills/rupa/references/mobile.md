@@ -1,6 +1,6 @@
 # Design for a hand, a keyboard or a pointer
 
-Start with the setting. A tablet in a kitchen, a phone on a moving train and a desk editor deserve different interaction budgets. Look at [mobile studies](studies-mobile.md) for how strong apps spend theirs.
+Start with the setting. A tablet in a kitchen, a phone on a moving train and a desk editor deserve different interaction budgets. Look at [mobile studies](studies-mobile.md) for how strong apps spend theirs. For a website read only "Compose for the phone" and "Gesture, feedback and keyboard". The rest is about apps.
 
 ## Decide what kind of phone product this is
 

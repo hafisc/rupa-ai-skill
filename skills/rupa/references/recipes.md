@@ -33,11 +33,11 @@ The name splits around a window that opens as you scroll. On a phone the words s
   .window .stage { position: relative; height: 100svh; overflow: clip; }
   .window img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(22% 8% round 9rem); }
   .window h1 { position: absolute; inset: 6% 5%; z-index: 1; margin: 0; display: flex; flex-direction: column;
-    justify-content: space-between; font-size: clamp(3.5rem, 13vw, 13rem); line-height: .85; pointer-events: none; }
+    justify-content: space-between; font-size: min(15vw, 13rem); line-height: .85; pointer-events: none; }
   .window h1 span:last-child { align-self: end; }
   @media (min-width: 800px) {
     .window img { clip-path: inset(12% 30% round 14rem); }
-    .window h1 { inset: 0 3%; flex-direction: row; align-items: center; }
+    .window h1 { inset: 0 3%; flex-direction: row; align-items: center; font-size: min(13vw, 13rem); }
     .window h1 span:last-child { align-self: center; }
   }
   @supports (animation-timeline: view()) {
@@ -185,7 +185,7 @@ A ring you turn, which is also a slider for a keyboard or screen reader.
 ```html
 <div class="dial" role="slider" tabindex="0" aria-label="Suhu seduh" aria-valuemin="80" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92 derajat"><output>92°</output></div>
 <style>
-  .dial { --turn: 0deg; width: 14rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; touch-action: none; cursor: grab;
+  .dial { --turn: 0deg; width: min(14rem, 100%); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
     background: repeating-conic-gradient(from var(--turn), #1d1d1b 0 3deg, #e8b21c 3deg 12deg); }
   .dial output { width: 74%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #1d1d1b; color: #fff; font-size: 3rem; font-variant-numeric: tabular-nums; }
   .dial:focus-visible { outline: 3px solid #0b57d0; outline-offset: 4px; }
@@ -272,7 +272,7 @@ The new color spreads from the thing just touched and stops at a hard edge. It g
   .flood[data-world=matah], .flood:not([data-world]):has([value=matah]:checked) { --field: #f3dfc8; --ink: #5a1230; }
   .flood[data-world=ijo], .flood:not([data-world]):has([value=ijo]:checked) { --field: #8fb93e; --ink: #16290a; }
   .flood fieldset { margin: 0; padding: 0; border: 0; }
-  .flood legend { font-size: clamp(2.5rem, 9vw, 7rem); line-height: 1; margin-bottom: 1.5rem; }
+  .flood legend { font-size: min(11vw, 7rem); line-height: 1; margin-bottom: 1.5rem; }
   .flood label { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding-inline-end: 1.5rem; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   ::view-transition-new(root) { animation: flood .65s cubic-bezier(.22, 1, .36, 1); }
@@ -306,7 +306,7 @@ Each chapter is one flat color that slides over the last. It is only sticky posi
 </section>
 <style>
   .plates article { box-sizing: border-box; min-height: 100svh; padding: 1.5rem; display: grid; align-content: space-between; }
-  .plates h3 { margin: 0; font-size: clamp(4rem, 22vw, 20rem); line-height: .85; }
+  .plates h3 { margin: 0; font-size: min(22vw, 20rem); line-height: .85; }
   .plates p { margin: 0; max-width: 24ch; font-size: 1.375rem; }
   .plates article:nth-child(1) { background: #f6c445; color: #3f2300; }
   .plates article:nth-child(2) { background: #e2583a; color: #2b0703; }
@@ -320,6 +320,7 @@ A sticky plate taller than the screen hides its own last lines. The height condi
 ## Before you ship any of them
 
 - Load the page with scripts off and with reduced motion on. The content and the action must still be there.
+- Double the text size on a phone width. Anything you drag must not select the words around it, so give the whole track `user-select: none`.
 - Scroll fast, scroll back, resize halfway, press Back twice.
 - Try it on a slow phone. If a frame drops there, make the effect smaller before making it cleverer.
 - Ask what someone would describe to a friend. If the answer is "it fades in", the moment is missing.

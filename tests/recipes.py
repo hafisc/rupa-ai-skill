@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import re
+import runpy
 
 from playwright.sync_api import sync_playwright
 
@@ -114,6 +115,7 @@ with sync_playwright() as driver:
     assert read() == 100
     dial.press("Home")
     assert read() == 80
+    assert style(page, ".dial", "userSelect") == "none"
     box = dial.bounding_box()
     cx, cy, r = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2, box["width"] * .45
     page.mouse.move(cx + r, cy)
@@ -156,6 +158,12 @@ with sync_playwright() as driver:
         scroll(page, 1200)
         tops = page.eval_on_selector_all(".plates article", "n => n.map(x => Math.round(x.getBoundingClientRect().top))")
         assert not pinned or (tops[0] == 0 and tops[1] == 0 and tops[2] > 0), tops
+        done(page)
+    enlarge = runpy.run_path(str(root / "skills/rupa/scripts/responsive.py"))["inspect_large_text"]
+    for name in blocks:
+        page = open_page(name)
+        result = enlarge(page)
+        assert not result["overflow"] and not result["past"], (name, result)
         done(page)
     # Every ink in the color recipes stays readable on its own field.
     probe = (root / "skills/rupa/scripts/measure-design.js").read_text(encoding="utf8")
