@@ -1,3 +1,15 @@
+# 0.4.0
+
+RUPA now runs a whole project from one sentence: PRD, design, plan, build, security, verification and release, each with a gate. Small fixes and reviews skip it.
+
+- Design: studies rewritten from more than 30 live sites measured at desktop and phone width and the store screenshots of 19 mobile apps, a method for finding an idea in the subject's own world, and a review of both the older and the newer AI-template habits.
+- Interaction: seven dependency-free recipes, each checked with a keyboard, reduced motion, scripts off and at 360px.
+- Mobile: product type, platform conventions, hard states, surfaces outside the app and order of testing.
+- Security: threat table tied to PRD permissions, controls and proofs by OWASP Top 10:2025, mobile additions and a local scanner that never prints matched values.
+- Motion graphics: a method and a small film kit for promo videos, taken from the HaloTamu film. Every frame is a function of time, and sound follows the same cue list.
+- Layout inspector: reports a main heading hidden under a fixed or sticky bar.
+- New scripts: measure-design.js, scan_security.py, render-motion.mjs and motion_sound.py. New tests cover recipes, measurement, scanner and film kit.
+
 # 0.3.0
 
 Expanded visual reasoning, anti-pattern review, research, art direction, motion, reusable systems and handoff guidance. Added implementation notes for 17 stacks, separate review passes, optional offline checks, ten evaluation briefs and contributor templates. Kept the two main guides free of demo galleries.

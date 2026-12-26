@@ -1,0 +1,5 @@
+# Same bytes on every system, so the ZIP checksum stays reproducible.
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.jpg binary

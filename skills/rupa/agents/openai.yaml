@@ -1,4 +1,4 @@
 interface:
   display_name: "RUPA"
-  short_description: "Design, build and review distinctive web and mobile interfaces"
-  default_prompt: "Use $rupa to design and verify an interface around my users' primary task."
+  short_description: "From one sentence to a designed, built and checked web or mobile app"
+  default_prompt: "Use $rupa to take my idea from a short PRD to a designed, working and tested app."

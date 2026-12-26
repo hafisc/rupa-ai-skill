@@ -22,11 +22,14 @@ for filename in ("README.md", "README.id.md"):
     assert not any(key in guide.lower() for key in ("docs/rsvp", "docs/program", "examples/", "laras & bima"))
     assert set(re.findall(r"!\[.*?\]\((.*?)\)", guide)) <= {"docs/rupa.png"}
 scripts = [skill / "scripts" / name for name in
-           ("inspect-layout.js", "inspect-page.js", "responsive.py", "check_project.py")]
-files = [*scripts, skill/"SKILL.md", skill/"agents/openai.yaml", skill/"LICENSE", *refs]
+           ("inspect-layout.js", "inspect-page.js", "measure-design.js", "responsive.py", "check_project.py",
+            "scan_security.py", "render-motion.mjs", "motion_sound.py")]
+starter = [skill / "assets/motion-starter" / name for name in ("index.html", "engine.js", "scene.js")]
+files = [*scripts, *starter, skill/"SKILL.md", skill/"agents/openai.yaml", skill/"LICENSE", *refs]
 assert (skill / "LICENSE").read_bytes() == (root / "LICENSE").read_bytes()
 assert all(p.is_file() and not p.is_symlink() and p.stat().st_size
            and p.resolve().is_relative_to(skill.resolve()) for p in files)
+assert set(files) == {p for p in skill.rglob("*") if p.is_file() and "__pycache__" not in p.parts}, "unlisted file in the skill folder"
 archive.parent.mkdir(exist_ok=True)
 with ZipFile(archive, "w") as output:
     for path in sorted(files):
