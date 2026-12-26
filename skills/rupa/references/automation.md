@@ -33,6 +33,8 @@ probe = (scripts / "measure-design.js").read_text(encoding="utf8")
 result = page.evaluate(probe, {"expressive": True})
 ```
 
+Pass `"gradient": True` only when the user asked for a gradient, otherwise every blend is reported as `unasked-gradient`. `color.pairs` lists the weakest text and ground pairs that sit on a known solid color. Text over pictures still needs your eyes.
+
 Set expressive only for campaign, brand, portfolio and event pages, where small type is a weakness. Run it on a reference and on your own page after fonts and loaders finish.
 
 A signal is a question. Strong products trip one or two: a clay accent may be the brand, mono may be the right voice for code. Several together on a new design usually mean nobody chose. Answer each with a reason from the subject or change it. Never edit a page only to silence the script.

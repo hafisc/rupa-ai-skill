@@ -1,0 +1,19 @@
+{
+  "name": "rupa-ai-skill",
+  "description": "RUPA takes a website, web app or mobile app from one sentence to a designed, built and checked result.",
+  "owner": {
+    "name": "hafisc",
+    "url": "https://github.com/hafisc"
+  },
+  "plugins": [
+    {
+      "name": "rupa",
+      "description": "Design, build, secure and test distinctive web and mobile interfaces from a one-sentence request.",
+      "version": "0.4.0",
+      "source": "./skills/rupa",
+      "homepage": "https://github.com/hafisc/rupa-ai-skill",
+      "license": "MIT",
+      "category": "design"
+    }
+  ]
+}

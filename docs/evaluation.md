@@ -13,7 +13,23 @@ Open clean sessions with the same model, input files, tools, time budget and pro
 
 Check task completion first. Record errors, keyboard path, asset provenance, inspection evidence and unresolved risks. Compare screenshots in grayscale with logos hidden. Ask reviewers to identify the user's next action and which detail belongs to that product. Record disagreements. Reject invented claims or broken core journeys regardless of visual preference.
 
-The two included HTML fixtures exercise interaction and layout. No model-versus-model benchmark has been run. Native device testing and host-specific installation are next.
+The two included HTML fixtures exercise interaction and layout. The blinded study below has not been run. Native device testing is next.
+
+## First informal comparison, 26 December 2026
+
+Five builds by separate Claude agents on one computer, each from a single Indonesian sentence and with the same limits. One build per condition, no blind reviewers, and the maintainer's own assistant did the judging. The agents without RUPA could also see background text about this repository. Treat it as a way to find faults, not as proof that RUPA is better.
+
+| Brief | Without RUPA | With RUPA |
+|---|---|---|
+| Site for a coffee shop, only the name and city given | Warm drawn coffee and mountains in the first view, clean on layout checks, blended colors | First run: striking type but no coffee in sight, about 20 notes read. Second run after changes: drawn coffee in the first view, 10 notes read, clean on layout checks, still blended colors |
+| Phone app for a neighborhood shop's customer debts | Finished, clean on layout checks, a hostile customer name stays text | Unfinished because the session was stopped. The parts that ran were clean, a hostile name stays text, and a payment mark covered words that were still needed |
+
+What it changed in 0.4.0:
+
+- RUPA had discouraged drawings so strongly that the first coffee site lost to the one without it. Careful illustration is now allowed and explained.
+- The reading list per job is short, and a small app no longer needs five documents.
+- All three coffee sites chose the same pun on the name and the same blue with a warm yellow or apricot. The guide now asks for three ideas from different parts of the subject and names that palette as a habit.
+- Color is flat unless the user asks otherwise. This rule was written after the last run started. The maintainer applied it by hand to a copy of that site and it held up, but no independent build has tested it yet.
 
 ## Reproducible paired study
 

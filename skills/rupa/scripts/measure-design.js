@@ -1,7 +1,8 @@
 (input) => {
   // Measure the visual decisions on a rendered page. Works on a reference site or on your own build.
   // Read-only: no requests, writes or storage. Returns numbers and font names, never page copy.
-  // Options: expressive (true for campaign or brand pages), limit (maximum elements read).
+  // Options: expressive (true for campaign or brand pages), gradient (true when the user asked for one),
+  // limit (maximum elements read).
   const options = input || {} // Python Playwright passes null when no argument is given
   const limit = options.limit || 6000
   const vw = innerWidth, vh = innerHeight
@@ -34,13 +35,56 @@
     const h = !d ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4
     return {h: h * 60, s: d ? d / (1 - Math.abs(2 * l - 1)) : 0, l, chroma: d}
   }
+  const luminance = c => {
+    const [r, g, b] = c.slice(0, 3).map(n => (n /= 255) <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const contrast = (a, b) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (hi + 0.05) / (lo + 0.05)
+  }
+  // Stripes and checks with hard stops are patterns. A blend is two colors with distance between them.
+  const blends = image => (image.match(/gradient\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g) || []).some(one => {
+    const stops = [...one.matchAll(/((?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\))([^,)]*)/g)]
+      .map(m => ({color: m[1], at: (m[2].includes('(') ? [m[2].trim()] : m[2].trim().split(/\s+/)).filter(Boolean)}))
+    return stops.some((stop, i) => {
+      const next = stops[i + 1]
+      if (!next || next.color === stop.color) return false
+      const from = stop.at[stop.at.length - 1], to = next.at[0]
+      if (!from || !to) return true
+      const unit = x => x.replace(/^[-+\d.e]+/i, '')
+      return from !== to && !(unit(from) === unit(to) && parseFloat(to) - parseFloat(from) <= 1)
+    })
+  })
+  const blendedPaint = value => {
+    const id = /^url\(["']?#([^"')]+)/.exec(value || '')
+    const source = id && document.getElementById(id[1])
+    if (!source || !/Gradient$/.test(source.tagName)) return false
+    const owner = source.querySelector('stop') ? source : document.querySelector(source.getAttribute('href') || 'none') || source
+    const stops = [...owner.querySelectorAll('stop')].map(n => {
+      const s = getComputedStyle(n)
+      return {color: s.stopColor + s.stopOpacity, at: n.offset.baseVal}
+    })
+    return stops.some((stop, i) => i && stop.color !== stops[i - 1].color && stop.at - stops[i - 1].at > 0.01)
+  }
+  // The solid color behind an element, or null when a picture, a blend or transparency makes it unknowable here.
+  const backdrop = node => {
+    for (let n = node; n; n = n.parentElement) {
+      const s = getComputedStyle(n), paint = rgba(s.backgroundColor)
+      if (s.backgroundImage !== 'none' || Number(s.opacity) < 1 || s.mixBlendMode !== 'normal') return null
+      if (paint[3] > 250) return paint
+      if (paint[3] > 4 || /absolute|fixed/.test(s.position)) return null
+    }
+    return [255, 255, 255, 255]
+  }
   const family = s => s.fontFamily.split(',')[0].replace(/["']/g, '').trim()
 
   const fonts = new Map(), sizes = new Map(), inks = new Map(), fields = new Map(), radii = new Map()
   const aligns = new Map(), tracks = new Map()
   let display = null, gradientText = 0, blurred = 0, shadows = 0, eyebrows = 0, headings = 0
   let pills = 0, controls = 0, arrows = 0, sticky = 0, stripes = 0, boxes = 0, italicAccent = 0, mono = 0, chars = 0
-  let gradients = 0, looping = 0, violet = 0
+  let gradients = 0, looping = 0, violet = 0, violetControls = 0
+  const pairs = new Map(), texts = [], layers = []
   const isViolet = ([r, g, b]) => b > 150 && b - g > 60 && r > 70 && b > r && r - g > -10
   const seen = Array.from(document.body?.querySelectorAll('*') || []).slice(0, limit)
   const drawn = new Set()
@@ -60,6 +104,11 @@
       add(aligns, s.textAlign === 'center' ? 'center' : 'edge', own.length)
       if (/mono|courier|consol/i.test(s.fontFamily.split(',')[0])) mono += own.length
       if (clip && s.backgroundImage.includes('gradient')) gradientText++
+      const ink = rgba(s.color), behind = !clip && ink[3] > 250 && !node.closest('[disabled],[aria-disabled="true"],[aria-hidden="true"],svg') && backdrop(node)
+      if (behind) {
+        const large = size >= 24 || (size >= 18.66 && Number(s.fontWeight) >= 700)
+        texts.push({node, x: box.x + box.width / 2, y: box.y + box.height / 2, key: hex(ink) + hex(behind) + large, pair: {ink: hex(ink), ground: hex(behind), ratio: round(contrast(ink, behind), 2), px: round(size), needs: large ? 3 : 4.5}})
+      }
       if (/[→↗➔➜]\s*$/.test(own) && node.closest('a,button')) arrows++
       if (own.length > 1 && (!display || size > display.px)) display = {
         px: round(size), vw: round(100 * size / vw, 1), family: family(s), weight: s.fontWeight,
@@ -85,15 +134,17 @@
     const paint = rgba(s.backgroundColor)
     const area = Math.min(box.width, vw) * Math.min(box.height, vh * 2)
     if (paint[3] > 200) add(fields, hex(paint), area)
+    if (paint[3] > 4 || s.backgroundImage !== 'none' || node.matches('img,video,canvas,svg')) layers.push({node, box})
     // Patterns, pseudo-elements and drawings carry color too. Without them a woven or illustrated page looks one-colored.
     for (const skin of [s, getComputedStyle(node, '::before'), getComputedStyle(node, '::after')]) {
       if (skin !== s && skin.content === 'none') continue
       if (skin !== s) drawn.add(hex(rgba(skin.backgroundColor)))
+      if (blends(skin.backgroundImage) || blends(skin.borderImageSource)) gradients++
       for (const c of skin.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || []) drawn.add(hex(rgba(c)))
     }
-    if (node instanceof SVGGeometryElement && s.fill !== 'none') drawn.add(hex(rgba(s.fill)))
+    if (node instanceof SVGGeometryElement && !/^(none|url)/.test(s.fill)) drawn.add(hex(rgba(s.fill)))
+    if (node instanceof SVGElement && (blendedPaint(s.fill) || blendedPaint(s.stroke))) gradients++
     if (s.backgroundImage.includes('gradient')) {
-      if (!clip && area > vw * 40) gradients++
       if ((s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || []).some(c => isViolet(rgba(c)))) violet++
     }
     if (s.backdropFilter && s.backdropFilter !== 'none') blurred++
@@ -109,6 +160,7 @@
       const solid = paint[3] > 40 || border > 0
       if (solid && box.height > 20 && box.height < 90) {
         controls++
+        if (paint[3] > 200 && isViolet(paint)) violetControls++
         if (radius >= box.height / 2 - 1) pills++
       }
     } else if (box.width > 140 && box.height > 90 && (radius > 0 || shadow || border > 0)) {
@@ -142,8 +194,19 @@
   const signals = []
   const flag = (code, value) => signals.push({code, value})
   if (plain.test(name) && plain.test(lead)) flag('default-sans-throughout', name)
+  if (gradients && !options.gradient) flag('unasked-gradient', gradients)
   if (violet) flag('violet-gradient', violet)
+  if (violetControls) flag('violet-controls', violetControls)
   if (gradientText) flag('gradient-text', gradientText)
+  // A weak pair counts only when nothing else is painted at that spot, such as a photograph beside the text in the markup.
+  for (const {node, x, y, key, pair} of texts) {
+    if (pairs.has(key)) continue
+    const other = pair.ratio < pair.needs && layers.some(l => l.box.left <= x && l.box.right >= x && l.box.top <= y &&
+      l.box.bottom >= y && !l.node.contains(node) && !node.contains(l.node))
+    if (!other) pairs.set(key, pair)
+  }
+  const weak = [...pairs.values()].filter(p => p.ratio < p.needs).sort((a, b) => a.ratio - b.ratio)
+  if (weak.length) flag('weak-contrast', weak.length)
   const cream = tone.l > 0.9 && tone.l < 0.995 && tone.h > 25 && tone.h < 65 && tone.chroma > 0.012
   const clay = accents.some(c => c.h > 8 && c.h < 32 && c.s > 0.35 && c.l > 0.35 && c.l < 0.7)
   if (cream && (vogue.test(name) || (display?.serif && clay))) flag('cream-serif-clay', canvasColor)
@@ -158,7 +221,13 @@
   if (arrows > 3) flag('arrow-suffixes', arrows)
   if (chars && mono / chars > 0.12 && !/mono/i.test(lead)) flag('mono-as-decoration', share(mono, chars))
   if (aligns.get('center') / (chars || 1) > 0.6) flag('mostly-centered', share(aligns.get('center'), chars))
-  if (options.expressive && display && display.vw < 5 && vw > 1000) flag('timid-display', display.px)
+  // Small type beside a large picture or drawn lettering is a composition, not a lack of nerve.
+  const pictured = seen.some(n => {
+    if (!n.matches('svg,img,canvas,video')) return false
+    const box = n.getBoundingClientRect()
+    return box.width > vw * 0.25 && box.height > vh * 0.3 && box.top < vh * 0.7
+  })
+  if (options.expressive && !pictured && display && display.vw < 5 && vw > 1000) flag('timid-display', display.px)
 
   const src = Array.from(document.scripts).map(n => n.src).join(' ')
   const lib = {
@@ -169,7 +238,8 @@
   return {
     viewport: [vw, vh], screens: round(root.scrollHeight / vh, 1), nodes: seen.length,
     type: {display, families: top(fonts), sizes: top(sizes, 8), centered: share(aligns.get('center') || 0, chars)},
-    color: {canvas: canvasColor, fields: top(fields), inks: top(inks, 5), accents: accents.slice(0, 6).map(c => c.value)},
+    color: {canvas: canvasColor, fields: top(fields), inks: top(inks, 5), accents: accents.slice(0, 6).map(c => c.value),
+            pairs: [...pairs.values()].sort((a, b) => a.ratio / a.needs - b.ratio / b.needs).slice(0, 6)},
     shape: {boxes, radii: top(radii, 4), controls, pills, shadows, blurred, gradients},
     layout: {headings, eyebrows, twinRows, sticky},
     media: {images: document.images.length, videos: document.querySelectorAll('video').length,

@@ -27,13 +27,27 @@ Opened in December 2026 at 1440×900 and measured with scripts/measure-design.js
 | [GOV.UK](https://www.gov.uk/) services | A solid blue field with one sentence and search, then ruled lists | GDS Transport 64px, radius 0 | One color field, one job, plain links |
 | [Are.na](https://www.are.na/) collecting tool | The homepage is a short letter with a lettered list | 19px largest, white, one navy button | Confidence can mean refusing to shout |
 | [Linear](https://linear.app/) issue tracker | The interface itself is the picture, set on near-black | Inter Variable 510 at 72px, #08090a | A common font works when weight, tracking and product detail are exact |
-| [Stripe](https://stripe.com/) payments | A ribbon of color crosses behind left-aligned text that changes ink as it overlaps | Söhne 300 at 56px, radius 6 | Gradient as one drawn object, never as wallpaper |
+| [Stripe](https://stripe.com/) payments | A ribbon of color crosses behind left-aligned text that changes ink as it overlaps | Söhne 300 at 56px, radius 6 | Ink that changes to stay readable. The ribbon is a gradient their brand owns, so do not take it along |
 | [Gumroad](https://gumroad.com/) creator shop | Flat ink outlines, pink coins, comic panels | ABC Favorit, #f4f4f0, #ff90e8, #ffc900 | An illustration system can carry a plain layout |
 | [Teenage Engineering](https://teenage.engineering/) instruments | In December the homepage was an advent calendar of white embossed tiles | te-20 light, 26px largest, #d3d4d7 | A grid earns its place when every cell is a different object |
 | [The Pudding](https://pudding.cool/) data essays | Each story gets its own flat color plate behind a small screenshot | Gooper condensed + Atlas, white | Color belongs to the content. The frame stays quiet |
 | [Poolsuite](https://poolsuite.net/) radio | A 1990s desktop with real windows, a dock and a working player | Pixel faces, #f6d5d5, #afe2e5 | A borrowed interface works if every part of it functions |
 | [Not Boring](https://www.notboring.software/) apps | Icons as objects on a grey shelf, short blunt sentences | Founders Grotesk + JetBrains Mono, #ffb200 | Mono reads as serial numbers here because the products are numbered |
 | [Sejauh Mata Memandang](https://sejauh.com/) Indonesian textiles | A person wearing the cloth against a worn wall, then a ruled product grid with rupiah prices | Montserrat, radius 0, 72 images | Local photography carries identity that a font cannot |
+
+## Flat color, measured
+
+Seventeen brand sites opened at 1440×900 on 26 December 2026 and read by the script for blends in backgrounds, borders and inline SVG. Nine had none at all. The other eight used them mostly in icons and drawings. Pictures were not inspected. Relations transfer, values do not.
+
+| Site | How the color is combined | What transfers |
+|---|---|---|
+| [Wise](https://wise.com/) money | White rooms, then one full field of bright green with near-black green text at 9.5:1 | Ink from the ground's own hue. One brand color, used large, instead of small accents everywhere |
+| [Dropbox brand](https://brand.dropbox.com/) guide | Eight flat plates. Each carries its title and drawing in a darker or paler shade of its own hue | Many colors stay calm when every plate brings its own ink |
+| [Ghia](https://www.drinkghia.com/) apéritif | Deep wine ground, pale cream text at 11:1, crimson only on the button. Each flavor is a flat band | The ground comes from the drink, the signal from its brighter cousin |
+| [Aura Bora](https://aurabora.com/) sparkling water | One flavor, three greens: pale sky, middle field, deep plant and outline | A whole illustrated scene from three steps of one hue |
+| [Starface](https://starface.world/) skin patches | Yellow, green, pink and cyan at full strength, held apart by black gaps | Loud neighbors need a separator |
+| [Fishwife](https://eatfishwife.com/) tinned fish | Red, green and yellow lifted from the printed tins on a quiet page | Let the packaging be the palette and keep the frame silent |
+| [Graza](https://www.graza.co/) olive oil | Lime, yellow and olive ink, with a hand-drawn olive that drips | Ingredient colors, and one small loop with a joke in it |
 
 ## Read across the set
 

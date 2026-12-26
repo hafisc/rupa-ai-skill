@@ -16,8 +16,9 @@ Security is a stage and also a habit. Decide roles in stage 1, trust boundaries 
 
 ## Scale it to the work
 
-- **One page or a landing site.** Write the PRD as ten lines inside the conversation. Skip architecture. Stage 5 covers forms, third-party scripts, headers and dependencies.
-- **App with accounts or data.** Run all seven stages. Keep each document under two pages.
+- **One page or a landing site.** Write the PRD and the design decision as about ten lines each inside the conversation. Skip architecture and separate files in docs. Stage 5 covers forms, third-party scripts, headers and dependencies.
+- **App that lives on one device, without accounts or a server.** One short note covers the PRD, the design decision and the no-server part of [security](security.md). Skip architecture. Spend the time on the hardest state, backup and real use on a phone.
+- **App with accounts or shared data.** Run all seven stages. Keep each document under two pages.
 - **Existing product.** Read what exists first and write only the missing decision. Never regenerate a PRD over one the team already uses.
 
 ## How to run it

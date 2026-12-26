@@ -17,7 +17,7 @@ Start reading copy around 45–75 characters per line and adjust by script and d
 
 ## Color and structure
 
-Establish neutral surfaces and foregrounds before adding an accent sampled from an authorized brand or subject. Compare a warm and cool neutral against the actual art. Reserve a consistent action role and independent semantic states. Vary lightness to separate layers. Use shape, text or position to reinforce color cues.
+For the palette itself follow [color](color.md). Keep fields flat. In a tool, establish the plain surfaces and foregrounds first, then add one field and one signal from the brand or subject. Compare a warm and cool neutral against the actual art. Reserve a consistent action role and independent semantic states. Vary lightness to separate layers. Use shape, text or position to reinforce color cues.
 
 Check ordinary text at 4.5:1 and large text at 3:1 against its actual background, including hover states and changing crops. Check essential control boundaries at 3:1 where applicable. See [WCAG contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Test dark surfaces independently.
 

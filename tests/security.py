@@ -90,6 +90,8 @@ with TemporaryDirectory() as temp:
     assert outside == {f["rule"] for f in module["scan"](place)["findings"]} == {"sql-assembled", "env-file-exposed"}
     (place / ".gitignore").write_text(".env\n", encoding="utf8")
     assert {f["rule"] for f in module["scan"](place)["findings"]} == {"sql-assembled"}
+# An installed copy of the skill must not report its own pattern list.
+assert not [f for f in module["scan"](root)["findings"] if f["file"].endswith("scan_security.py")]
 with TemporaryDirectory() as temp:
     assert subprocess.run([sys.executable, str(script), temp], capture_output=True).returncode == 2
 

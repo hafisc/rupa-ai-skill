@@ -28,6 +28,9 @@ The helper covers the current document's light DOM. Inspect canvas content, CSS 
 
 - **First view with bars.** Sticky headers, bottom actions and browser chrome take space on a phone that a desktop view never shows.
 - **Both ends of every control.** Drag each slider, dial and size setting to its lowest and highest value. Text that grows or leans usually breaks at the end nobody tried.
+- **Color that drifted.** Search the code for `gradient(` and `Gradient`. Remove every blend the user did not ask for, including fades and skeletons.
+- **The largest value at the largest text.** Put the longest name and the biggest realistic amount on the smallest phone at 200% text. Totals are usually clipped there first.
+- **Marks drawn over words.** A strike, stamp or progress line must not cover text someone still needs. Strike only what is finished, and test it with a wrapped line.
 - **The result while choosing.** On a phone, check that the total, count or answer stays visible while the person is still picking.
 - **Words against state.** Read the message, the button and the picture together after each action. They must describe the same outcome.
 

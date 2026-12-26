@@ -6,6 +6,7 @@ Use the row for the actual project. Inspect the lockfile, entry points, deployme
 
 | Stack | Structure and state | Errors and tests | Deployment check |
 |---|---|---|---|
+| Plain HTML, CSS and JavaScript | Separate data and calculation from drawing, keep one source of state, write text with textContent, version the stored data | Test the calculation alone, reload, two open tabs, full or blocked storage and a damaged backup file | Open the real file or address on a phone. Installing and offline use need HTTPS and a tested update path |
 | React | Keep feature components and hooks together, derive local view state and let the data layer own server state | Handle async errors explicitly, test keyboard and retries with the existing component harness | Check bundler base path and route fallback on refresh |
 | Next.js | Honor the existing router, keep data and secrets server-side, isolate interactive client entries | Test route boundaries, loading and cache isolation across users | Verify dynamic routes and image processing match the host runtime before choosing export |
 | Vue | Keep named single-file components and composables near features, share only cross-view state | Test emits, slots and failed actions using the installed harness | Check history base, asset paths and server rewrites |

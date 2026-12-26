@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[1]
 text = (root / "skills/rupa/references/recipes.md").read_text(encoding="utf8")
 blocks = {title: code for title, code in
           re.findall(r"## \d (\w[^\n]*)\n.*?```html\n(.*?)```", text, re.S)}
-assert list(blocks) == ["Window", "Floor type", "Repaint", "Pinned steps", "Grow into detail", "Dial", "Ring"]
+assert list(blocks) == ["Window", "Floor type", "Repaint", "Pinned steps", "Grow into detail", "Dial", "Ring", "Flood", "Plates"]
 PHOTO = """<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#486"/></svg>"""
 HOST = "http://recipe.test/"
 
@@ -131,5 +131,42 @@ with sync_playwright() as driver:
     scroll(page, 400)
     assert style(page, ".ring svg", "rotate") != start
     done(page)
+    for motion in ("no-preference", "reduce"):
+        page = open_page("Flood", reduced_motion=motion)
+        page.evaluate("(() => { window.runs = 0; const go = document.startViewTransition.bind(document);"
+                      "document.startViewTransition = f => { runs++; return go(f) } })()")
+        first = style(page, ".flood", "backgroundColor")
+        page.get_by_label("Terasi").focus()
+        page.keyboard.press("ArrowDown")
+        page.wait_for_timeout(200)
+        page.keyboard.press("ArrowDown")  # a second choice interrupts the first
+        page.wait_for_timeout(900)
+        assert page.get_by_label("Ijo").is_checked() and style(page, ".flood", "backgroundColor") == "rgb(143, 185, 62)" != first
+        assert page.evaluate("runs") == (2 if motion == "no-preference" else 0)
+        done(page)
+    page = open_page("Flood", java_script_enabled=False)
+    page.get_by_label("Matah").check()
+    page.wait_for_timeout(100)
+    assert style(page, ".flood", "backgroundColor") == "rgb(243, 223, 200)"
+    done(page)
+
+    for options, pinned in (({}, True), ({"reduced_motion": "reduce"}, False), ({"viewport": {"width": 800, "height": 360}}, False)):
+        page = open_page("Plates", **options)
+        assert (style(page, ".plates article", "position") == "sticky") == pinned, options
+        scroll(page, 1200)
+        tops = page.eval_on_selector_all(".plates article", "n => n.map(x => Math.round(x.getBoundingClientRect().top))")
+        assert not pinned or (tops[0] == 0 and tops[1] == 0 and tops[2] > 0), tops
+        done(page)
+    # Every ink in the color recipes stays readable on its own field.
+    probe = (root / "skills/rupa/scripts/measure-design.js").read_text(encoding="utf8")
+    for name in ("Repaint", "Flood", "Plates"):
+        page = open_page(name)
+        for choice in range(max(1, page.locator("input").count())):
+            if page.locator("input").count():
+                page.locator("input").nth(choice).check()
+                page.wait_for_timeout(800)
+            codes = {s["code"] for s in page.evaluate(probe)["signals"]}
+            assert not {"weak-contrast", "unasked-gradient"} & codes, (name, choice, codes)
+        done(page)
     browser.close()
-print("7 recipes: behavior, keyboard, reduced motion, no-script and 360px checks passed")
+print("9 recipes: behavior, keyboard, reduced motion, no-script and 360px checks passed")

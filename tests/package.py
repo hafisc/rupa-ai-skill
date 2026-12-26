@@ -1,5 +1,6 @@
 """Build and verify the reproducible distribution. Run with Python 3.10+."""
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 from zipfile import ZipFile, ZipInfo
@@ -16,9 +17,13 @@ assert len(instructions.splitlines()) < 100
 refs = sorted((skill / "references").glob("*.md"))
 for ref in refs:
     assert f"(references/{ref.name})" in instructions, ref
+market = json.loads((root / ".claude-plugin/marketplace.json").read_text(encoding="utf8"))
+entry, = market["plugins"]
+assert (entry["name"], entry["version"]) == ("rupa", version), "marketplace version must match VERSION"
+assert (root / entry["source"]).resolve() == skill.resolve()
 for filename in ("README.md", "README.id.md"):
     guide = (root / filename).read_text(encoding="utf8")
-    assert archive.name in guide
+    assert archive.name in guide and "/plugin install rupa --marketplace " in guide
     assert not any(key in guide.lower() for key in ("docs/rsvp", "docs/program", "examples/", "laras & bima"))
     assert set(re.findall(r"!\[.*?\]\((.*?)\)", guide)) <= {"docs/rupa.png"}
 scripts = [skill / "scripts" / name for name in
